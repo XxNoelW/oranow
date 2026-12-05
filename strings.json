@@ -1,0 +1,1782 @@
+{
+ "a.addslot": {
+  "hu": "Óra hozzáadása",
+  "en": "Add lesson"
+ },
+ "a.close": {
+  "hu": "Bezárás",
+  "en": "Close"
+ },
+ "a.col.coral": {
+  "hu": "Coral",
+  "en": "Coral"
+ },
+ "a.col.gold": {
+  "hu": "Gold",
+  "en": "Gold"
+ },
+ "a.col.olive": {
+  "hu": "Olive",
+  "en": "Olive"
+ },
+ "a.col.orange": {
+  "hu": "Orange",
+  "en": "Orange"
+ },
+ "a.col.pink": {
+  "hu": "Pink",
+  "en": "Pink"
+ },
+ "a.col.plum": {
+  "hu": "Plum",
+  "en": "Plum"
+ },
+ "a.col.sky": {
+  "hu": "Sky",
+  "en": "Sky"
+ },
+ "a.col.slate": {
+  "hu": "Slate",
+  "en": "Slate"
+ },
+ "a.col.stone": {
+  "hu": "Stone",
+  "en": "Stone"
+ },
+ "a.col.teal": {
+  "hu": "Teal",
+  "en": "Teal"
+ },
+ "a.colgroup": {
+  "hu": "Tantárgy színe",
+  "en": "Subject colour"
+ },
+ "a.daytabs": {
+  "hu": "Nap kiválasztása",
+  "en": "Choose a day"
+ },
+ "a.delbreak": {
+  "hu": "Szünet törlése",
+  "en": "Delete break"
+ },
+ "a.delperiod": {
+  "hu": "Óra törlése",
+  "en": "Delete period"
+ },
+ "a.editbreak": {
+  "hu": "Szünet szerkesztése",
+  "en": "Edit break"
+ },
+ "a.firstday": {
+  "hu": "A hét első napja",
+  "en": "First day of the week"
+ },
+ "a.lang": {
+  "hu": "Nyelv",
+  "en": "Language"
+ },
+ "a.legal": {
+  "hu": "Jogi",
+  "en": "Legal"
+ },
+ "a.legend": {
+  "hu": "Tantárgyak színjelölése",
+  "en": "Subject colours"
+ },
+ "a.mainnav": {
+  "hu": "Fő navigáció",
+  "en": "Main navigation"
+ },
+ "a.miniweek": {
+  "hu": "A heti órarend áttekintése",
+  "en": "Overview of the week"
+ },
+ "a.nextw": {
+  "hu": "Következő hét",
+  "en": "Next week"
+ },
+ "a.page": {
+  "hu": "Oldal",
+  "en": "Page"
+ },
+ "a.palette": {
+  "hu": "Tantárgyak",
+  "en": "Subjects"
+ },
+ "a.prevw": {
+  "hu": "Előző hét",
+  "en": "Previous week"
+ },
+ "a.prog": {
+  "hu": "Az óra előrehaladása",
+  "en": "Lesson progress"
+ },
+ "a.progb": {
+  "hu": "A szünet előrehaladása",
+  "en": "Break progress"
+ },
+ "a.skip": {
+  "hu": "Ugrás a tartalomra",
+  "en": "Skip to content"
+ },
+ "a.steps": {
+  "hu": "Szerkesztési lépések",
+  "en": "Editing steps"
+ },
+ "a.theme": {
+  "hu": "Téma váltása",
+  "en": "Switch theme"
+ },
+ "a.themegroup": {
+  "hu": "Téma",
+  "en": "Theme"
+ },
+ "a.weekgrid": {
+  "hu": "Heti órarend rács",
+  "en": "Weekly timetable grid"
+ },
+ "a.weekgrid.edit": {
+  "hu": "Szerkeszthető heti rács",
+  "en": "Editable weekly grid"
+ },
+ "a.weeknav": {
+  "hu": "Hét váltása",
+  "en": "Change week"
+ },
+ "a.weekprev": {
+  "hu": "A heti rács előnézete",
+  "en": "Preview of the week grid"
+ },
+ "add.subject": {
+  "hu": "Tantárgy hozzáadása",
+  "en": "Add a subject"
+ },
+ "after.badge": {
+  "hu": "Vége",
+  "en": "Done"
+ },
+ "after.sub": {
+  "hu": "Ma 7 órád volt, az utolsó 14:15-kor ért véget.",
+  "en": "You had 7 lessons today; the last one ended at 14:15."
+ },
+ "after.title": {
+  "hu": "Mára végeztél.",
+  "en": "You're done for today."
+ },
+ "before.badge": {
+  "hu": "Hamarosan",
+  "en": "Soon"
+ },
+ "before.left": {
+  "hu": "Az első óráig még",
+  "en": "Until the first lesson"
+ },
+ "bells.title": {
+  "hu": "Csengetési rend",
+  "en": "Bell times"
+ },
+ "break.badge": {
+  "hu": "Szünet",
+  "en": "Break"
+ },
+ "break.go": {
+  "hu": "Indulj ide:",
+  "en": "Head to:"
+ },
+ "break.left": {
+  "hu": "A következő óráig még",
+  "en": "Until the next lesson"
+ },
+ "break.title": {
+  "hu": "Van egy kis időd",
+  "en": "You have a moment"
+ },
+ "btn.cancel": {
+  "hu": "Mégse",
+  "en": "Cancel"
+ },
+ "btn.clear": {
+  "hu": "Óra törlése",
+  "en": "Clear lesson"
+ },
+ "btn.edit": {
+  "hu": "Szerkesztés",
+  "en": "Edit"
+ },
+ "btn.fullweek": {
+  "hu": "Teljes hét",
+  "en": "Full week"
+ },
+ "btn.save": {
+  "hu": "Mentés",
+  "en": "Save"
+ },
+ "cycle.a": {
+  "hu": "A hét",
+  "en": "Week A"
+ },
+ "cycle.ab": {
+  "hu": "A/B hét",
+  "en": "A/B weeks"
+ },
+ "cycle.all": {
+  "hu": "Mindkét hét",
+  "en": "Both weeks"
+ },
+ "cycle.b": {
+  "hu": "B hét",
+  "en": "Week B"
+ },
+ "cycle.weekly": {
+  "hu": "Minden hét",
+  "en": "Every week"
+ },
+ "date.mon7": {
+  "hu": "2026. december 7.",
+  "en": "7 December 2026"
+ },
+ "date.wed23": {
+  "hu": "2026. december 23.",
+  "en": "23 December 2026"
+ },
+ "date.wed9": {
+  "hu": "2026. december 9.",
+  "en": "9 December 2026"
+ },
+ "day.fri": {
+  "hu": "Péntek",
+  "en": "Friday"
+ },
+ "day.fri.short": {
+  "hu": "Pé",
+  "en": "Fri"
+ },
+ "day.mon": {
+  "hu": "Hétfő",
+  "en": "Monday"
+ },
+ "day.mon.short": {
+  "hu": "Hé",
+  "en": "Mon"
+ },
+ "day.sat": {
+  "hu": "Szombat",
+  "en": "Saturday"
+ },
+ "day.sat.short": {
+  "hu": "Szo",
+  "en": "Sat"
+ },
+ "day.sun": {
+  "hu": "Vasárnap",
+  "en": "Sunday"
+ },
+ "day.sun.short": {
+  "hu": "V",
+  "en": "Sun"
+ },
+ "day.thu": {
+  "hu": "Csütörtök",
+  "en": "Thursday"
+ },
+ "day.thu.short": {
+  "hu": "Cs",
+  "en": "Thu"
+ },
+ "day.tue": {
+  "hu": "Kedd",
+  "en": "Tuesday"
+ },
+ "day.tue.short": {
+  "hu": "Ke",
+  "en": "Tue"
+ },
+ "day.wed": {
+  "hu": "Szerda",
+  "en": "Wednesday"
+ },
+ "day.wed.short": {
+  "hu": "Sze",
+  "en": "Wed"
+ },
+ "due.add": {
+  "hu": "Hozzáadás",
+  "en": "Add"
+ },
+ "due.empty": {
+  "hu": "Ma nincs esedékes feladat.",
+  "en": "Nothing is due today."
+ },
+ "due.hw": {
+  "hu": "Házi feladat",
+  "en": "Homework"
+ },
+ "due.kind": {
+  "hu": "Típus",
+  "en": "Type"
+ },
+ "due.need": {
+  "hu": "Töltsd ki a nevet és a dátumot.",
+  "en": "Enter a title and a date."
+ },
+ "due.overdue": {
+  "hu": "Korábbról még nyitva",
+  "en": "Still open from earlier"
+ },
+ "due.test": {
+  "hu": "Dolgozat",
+  "en": "Test"
+ },
+ "due.title": {
+  "hu": "Ma esedékes",
+  "en": "Due today"
+ },
+ "due.titleph": {
+  "hu": "pl. Fogalmazás",
+  "en": "e.g. Essay"
+ },
+ "due.when": {
+  "hu": "Határidő",
+  "en": "Due date"
+ },
+ "dyn.after": {
+  "hu": "Ma {0} órád volt, az utolsó {1}-kor ért véget.",
+  "en": "You had {0} lessons today; the last one ended at {1}."
+ },
+ "dyn.cancelled": {
+  "hu": "A mai órák elmaradnak vagy át lettek helyezve.",
+  "en": "Today's lessons were cancelled or moved."
+ },
+ "dyn.count": {
+  "hu": "{0} / {1} beírva",
+  "en": "{0} / {1} filled"
+ },
+ "dyn.cycle": {
+  "hu": "Ezen a {0} nincs órád.",
+  "en": "This {0} has no lesson for you."
+ },
+ "dyn.hol.day": {
+  "hu": "Ezen a napon nincs órád az órarendben.",
+  "en": "This day has no lessons in your timetable."
+ },
+ "dyn.hol.first": {
+  "hu": "Első tanítási nap · {0}",
+  "en": "First school day · {0}"
+ },
+ "dyn.hol.lead": {
+  "hu": "{0}: {1} Nem fut óra, nem kell sietned. Az órarended megvan, és szünet alatt is átszerkesztheted.",
+  "en": "{0}: {1}. Nothing is running, so there is nothing to rush for. Your timetable stays here, and you can still edit it."
+ },
+ "dyn.hol.more": {
+  "hu": "+ {0} óra még",
+  "en": "+ {0} more lessons"
+ },
+ "dyn.place": {
+  "hu": "Koppints ide: {0}",
+  "en": "Tap to place: {0}"
+ },
+ "dyn.place.pick": {
+  "hu": "Válassz tantárgyat, majd koppints ide",
+  "en": "Pick a subject, then tap here"
+ },
+ "dyn.slot": {
+  "hu": "{0} · {1}",
+  "en": "{0} · {1}"
+ },
+ "dyn.tom.first": {
+  "hu": "Első óra {0}",
+  "en": "First lesson at {0}"
+ },
+ "dyn.tom.later": {
+  "hu": "{0} · {1}",
+  "en": "{0} · {1}"
+ },
+ "dyn.tom.title": {
+  "hu": "Holnap · {0}",
+  "en": "Tomorrow · {0}"
+ },
+ "ed.addperiod": {
+  "hu": "Óra hozzáadása",
+  "en": "Add a period"
+ },
+ "ed.back": {
+  "hu": "Vissza a csengetési rendhez",
+  "en": "Back to bell times"
+ },
+ "ed.col.len": {
+  "hu": "Hossz",
+  "en": "Length"
+ },
+ "ed.col.period": {
+  "hu": "Óra",
+  "en": "Period"
+ },
+ "ed.cycle": {
+  "hu": "Heti ritmus",
+  "en": "Week pattern"
+ },
+ "ed.cycle.d": {
+  "hu": "Minden hét ugyanaz, vagy váltakozó A és B hét.",
+  "en": "The same every week, or alternating A and B weeks."
+ },
+ "ed.day": {
+  "hu": "Nap",
+  "en": "Day"
+ },
+ "ed.done": {
+  "hu": "Kész, nézzük a Ma nézetet",
+  "en": "Done, show Today"
+ },
+ "ed.double.blocked": {
+  "hu": "A következő óra már foglalt.",
+  "en": "The next period is already taken."
+ },
+ "ed.dur": {
+  "hu": "{0} perc",
+  "en": "{0} min"
+ },
+ "ed.dur.err": {
+  "hu": "Ellenőrizd az időt",
+  "en": "Check the time"
+ },
+ "ed.end": {
+  "hu": "Vége",
+  "en": "End"
+ },
+ "ed.err": {
+  "hu": "A vége nem lehet a kezdés előtt.",
+  "en": "The end cannot be before the start."
+ },
+ "ed.err.format": {
+  "hu": "Érvényes időt adj meg (ó:pp).",
+  "en": "Enter a valid time (h:mm)."
+ },
+ "ed.err.overlap": {
+  "hu": "Ez az óra ütközik az előzővel.",
+  "en": "This period overlaps the previous one."
+ },
+ "ed.eyebrow": {
+  "hu": "Szerkesztés",
+  "en": "Edit"
+ },
+ "ed.gap": {
+  "hu": "{0} perc szünet",
+  "en": "{0} min break"
+ },
+ "ed.h1.bells": {
+  "hu": "Csengetési rend",
+  "en": "Bell times"
+ },
+ "ed.h1.slots": {
+  "hu": "Órák elhelyezése",
+  "en": "Place lessons"
+ },
+ "ed.invalid": {
+  "hu": "A csengetési rend hibás, ezért a Ma nézet nem tudja megmondani, mi van most.",
+  "en": "The bell times are invalid, so Today cannot tell what is on."
+ },
+ "ed.move": {
+  "hu": "Áthelyezés. Kattintás: feljebb. Shift+kattintás vagy le nyíl: lejjebb.",
+  "en": "Move. Click moves it earlier. Shift+click or the down arrow moves it later."
+ },
+ "ed.newsub": {
+  "hu": "Új tantárgy",
+  "en": "New subject"
+ },
+ "ed.next": {
+  "hu": "Tovább: órák elhelyezése",
+  "en": "Next: place lessons"
+ },
+ "ed.nosubject": {
+  "hu": "Előbb vegyél fel egy tantárgyat.",
+  "en": "Add a subject first."
+ },
+ "ed.note": {
+  "hu": "Az időket 24 órás formában add meg (pl. 8:55).",
+  "en": "Use 24-hour times (for example 8:55)."
+ },
+ "ed.periods": {
+  "hu": "Órák",
+  "en": "Periods"
+ },
+ "ed.place": {
+  "hu": "Koppints ide: Angol nyelv",
+  "en": "Tap here: English"
+ },
+ "ed.saved": {
+  "hu": "Mentve ezen az eszközön",
+  "en": "Saved on this device"
+ },
+ "ed.slot.panel": {
+  "hu": "Szerda · 4. óra",
+  "en": "Wednesday · Period 4"
+ },
+ "ed.slot.title": {
+  "hu": "Szerda · 4. óra · 10:45–11:30",
+  "en": "Wednesday · Period 4 · 10:45–11:30"
+ },
+ "ed.start": {
+  "hu": "Kezdés",
+  "en": "Start"
+ },
+ "ed.step1": {
+  "hu": "Csengetési rend",
+  "en": "Bell times"
+ },
+ "ed.step2": {
+  "hu": "Órák elhelyezése",
+  "en": "Place lessons"
+ },
+ "ed.sub.bells": {
+  "hu": "Állítsd be, mikor kezdődnek és érnek véget az órák az iskoládban.",
+  "en": "Set when lessons start and end at your school."
+ },
+ "ed.sub.slots": {
+  "hu": "Válassz tantárgyat, majd koppints egy üres órára.",
+  "en": "Pick a subject, then tap an empty slot."
+ },
+ "ed.subjects": {
+  "hu": "Tantárgyak",
+  "en": "Subjects"
+ },
+ "ed.thisweek": {
+  "hu": "Ez a hét",
+  "en": "This week is"
+ },
+ "ed.tip": {
+  "hu": "Dupla óra? A következő lépésben két szomszédos órát összevonhatsz, így nem kell módosítanod a csengetést.",
+  "en": "Double lesson? In the next step you can merge two neighbouring periods, so you do not have to change the bells."
+ },
+ "ed.tpl": {
+  "hu": "Kiindulási sablon",
+  "en": "Starting template"
+ },
+ "ed.tpl.note": {
+  "hu": "A magyar alap egy tipikus sablon, nem hivatalos csengetési rend. Írd át a saját iskoládhoz.",
+  "en": "The Hungarian default is a typical template, not official data. Change it to match your school."
+ },
+ "ed.tpl.warn": {
+  "hu": "A sablon cseréje törli azokat az órákat, amelyeknek a helye megszűnik. Folytatod?",
+  "en": "Replacing the template removes lessons whose period disappears. Continue?"
+ },
+ "ed.tpl1": {
+  "hu": "Magyar alap · 45 perc",
+  "en": "Hungarian standard · 45 min"
+ },
+ "ed.tpl2": {
+  "hu": "Rövidített · 35 perc",
+  "en": "Short day · 35 min"
+ },
+ "ed.tpl3": {
+  "hu": "Üres",
+  "en": "Empty"
+ },
+ "ed.zero": {
+  "hu": "Nulladik óra",
+  "en": "Zero period"
+ },
+ "ed.zero.room": {
+  "hu": "Nincs hely a nulladik órának az első óra előtt.",
+  "en": "There is no room for a zero period before the first lesson."
+ },
+ "f.color": {
+  "hu": "Szín",
+  "en": "Colour"
+ },
+ "f.colorhint": {
+  "hu": "A szín csak a bal szélen és a pontokon jelenik meg.",
+  "en": "The colour only appears as a left edge and dots."
+ },
+ "f.double": {
+  "hu": "Dupla óra",
+  "en": "Double lesson"
+ },
+ "f.doublehint": {
+  "hu": "Összevonás a következő órával",
+  "en": "Merge with the next period"
+ },
+ "f.editsub": {
+  "hu": "Tantárgy szerkesztése",
+  "en": "Edit subject"
+ },
+ "f.name": {
+  "hu": "Név",
+  "en": "Name"
+ },
+ "f.newsub": {
+  "hu": "Új tantárgy",
+  "en": "New subject"
+ },
+ "f.note": {
+  "hu": "Megjegyzés",
+  "en": "Note"
+ },
+ "f.noteph": {
+  "hu": "pl. Szótár kell",
+  "en": "e.g. bring a dictionary"
+ },
+ "f.optional": {
+  "hu": "nem kötelező",
+  "en": "optional"
+ },
+ "f.room": {
+  "hu": "Terem",
+  "en": "Room"
+ },
+ "f.short": {
+  "hu": "Rövid név",
+  "en": "Short name"
+ },
+ "f.shortph": {
+  "hu": "pl. Mat",
+  "en": "e.g. Mat"
+ },
+ "f.subdel": {
+  "hu": "Tantárgy törlése",
+  "en": "Delete subject"
+ },
+ "f.subject": {
+  "hu": "Tantárgy",
+  "en": "Subject"
+ },
+ "f.subused": {
+  "hu": "Ez a tantárgy órákhoz van rendelve, ezért nem törölhető.",
+  "en": "This subject is used by lessons, so it cannot be deleted."
+ },
+ "f.teacher": {
+  "hu": "Tanár",
+  "en": "Teacher"
+ },
+ "first.badge": {
+  "hu": "Első indulás",
+  "en": "First run"
+ },
+ "first.count": {
+  "hu": "0 / 7 beírva",
+  "en": "0 of 7 filled"
+ },
+ "first.cta": {
+  "hu": "Hétfő felvétele",
+  "en": "Add Monday"
+ },
+ "first.cta2": {
+  "hu": "Csengetési rend módosítása",
+  "en": "Change bell times"
+ },
+ "first.lead": {
+  "hu": "Elég egy nappal kezdeni. A csengetési rend már be van töltve, csak a tantárgyakat és a termeket kell beírnod.",
+  "en": "One day is enough to start. The bell times are already filled in, you only need to add subjects and rooms."
+ },
+ "first.monday": {
+  "hu": "Hétfő órái",
+  "en": "Monday's lessons"
+ },
+ "first.s1": {
+  "hu": "Csengetési rend",
+  "en": "Bell times"
+ },
+ "first.s1d": {
+  "hu": "Magyar alap: 7 óra, 45 perces órák. Később átírhatod.",
+  "en": "Hungarian default: 7 lessons of 45 minutes. You can change it later."
+ },
+ "first.s2": {
+  "hu": "Hétfő órái",
+  "en": "Monday's lessons"
+ },
+ "first.s2d": {
+  "hu": "Tantárgy, terem, szín. A tanár és a megjegyzés nem kötelező.",
+  "en": "Subject, room, colour. Teacher and note are optional."
+ },
+ "first.s3": {
+  "hu": "A többi nap",
+  "en": "The other days"
+ },
+ "first.s3d": {
+  "hu": "Add hozzá, amikor ráérsz – az OraNow már a hétfővel is működik.",
+  "en": "Add them whenever you like — OraNow already works with just Monday."
+ },
+ "first.steps": {
+  "hu": "Így indulj el",
+  "en": "How to start"
+ },
+ "first.title": {
+  "hu": "Add meg a hétfődet.",
+  "en": "Add your Monday."
+ },
+ "gap.free": {
+  "hu": "Lyukasóra",
+  "en": "Free period"
+ },
+ "hol.a.d": {
+  "hu": "2026. dec. 21. – 2027. jan. 3.",
+  "en": "21 Dec 2026 – 3 Jan 2027"
+ },
+ "hol.a.n": {
+  "hu": "Téli szünet",
+  "en": "Winter break"
+ },
+ "hol.b.d": {
+  "hu": "2027. jan. 15.",
+  "en": "15 Jan 2027"
+ },
+ "hol.b.n": {
+  "hu": "Szakmai nap",
+  "en": "Teachers' day"
+ },
+ "hol.badge": {
+  "hu": "Téli szünet",
+  "en": "Winter break"
+ },
+ "hol.badge.day": {
+  "hu": "Nincs tanítás",
+  "en": "No school"
+ },
+ "hol.badge.weekend": {
+  "hu": "Hétvége",
+  "en": "Weekend"
+ },
+ "hol.c.d": {
+  "hu": "2027. márc. 25. – márc. 30.",
+  "en": "25 – 30 Mar 2027"
+ },
+ "hol.c.n": {
+  "hu": "Tavaszi szünet",
+  "en": "Spring break"
+ },
+ "hol.cta": {
+  "hu": "Jövő heti órarend",
+  "en": "Next week's timetable"
+ },
+ "hol.cta2": {
+  "hu": "Szünetek kezelése",
+  "en": "Manage breaks"
+ },
+ "hol.days": {
+  "hu": "nap az első tanítási napig",
+  "en": "days until school starts"
+ },
+ "hol.days.one": {
+  "hu": "nap az első tanítási napig",
+  "en": "day until school starts"
+ },
+ "hol.first": {
+  "hu": "Első tanítási nap · hétfő, január 4.",
+  "en": "First school day · Monday, 4 January"
+ },
+ "hol.lead": {
+  "hu": "Téli szünet: december 21. – január 3. Nem fut óra, nem kell sietned. Az órarended megvan, és szünet alatt is átszerkesztheted.",
+  "en": "Winter break: 21 December – 3 January. No lessons are running, so there is no rush. Your timetable is saved and you can still edit it during the break."
+ },
+ "hol.more": {
+  "hu": "+ 4 óra a hétfői órarendből",
+  "en": "+ 4 more lessons on Monday"
+ },
+ "hol.none": {
+  "hu": "Nincs későbbi tanítási nap az órarendben.",
+  "en": "No later school day is in the timetable."
+ },
+ "hol.title": {
+  "hu": "Ma nincs tanítás.",
+  "en": "No school today."
+ },
+ "ics.btn": {
+  "hu": "Naptár (.ics)",
+  "en": "Calendar (.ics)"
+ },
+ "ics.d": {
+  "hu": "A következő 12 hét, A/B hetekkel, szünetekkel és kivételekkel. Ez a megbízható emlékeztető.",
+  "en": "The next 12 weeks, including A/B weeks, breaks and exceptions. This is the reliable reminder."
+ },
+ "idx.after": {
+  "hu": "Ma · vége, holnap előnézet",
+  "en": "Today · done, tomorrow preview"
+ },
+ "idx.after.d": {
+  "hu": "Utolsó óra után a holnapi nap",
+  "en": "Tomorrow after the last lesson"
+ },
+ "idx.break": {
+  "hu": "Ma · szünet",
+  "en": "Today · break"
+ },
+ "idx.break.d": {
+  "hu": "Szünetszámláló, a következő terem",
+  "en": "Break timer and next room"
+ },
+ "idx.ed1": {
+  "hu": "Szerkesztő · 1. lépés",
+  "en": "Editor · step 1"
+ },
+ "idx.ed1.d": {
+  "hu": "Csengetési rend, sablonok, hibaállapot",
+  "en": "Bell times, templates, error state"
+ },
+ "idx.ed2": {
+  "hu": "Szerkesztő · 2. lépés",
+  "en": "Editor · step 2"
+ },
+ "idx.ed2.d": {
+  "hu": "Tantárgyak elhelyezése, óra szerkesztése",
+  "en": "Placing subjects, lesson form"
+ },
+ "idx.empty": {
+  "hu": "Első indulás · add meg a hétfődet",
+  "en": "First run · add your Monday"
+ },
+ "idx.empty.d": {
+  "hu": "Üres órarend, vezetett kezdés",
+  "en": "Empty timetable, guided start"
+ },
+ "idx.foot": {
+  "hu": "Mintaadatok · nem valódi iskola · design-system.md és README.md a mappában",
+  "en": "Sample data · not a real school · see design-system.md and README.md in this folder"
+ },
+ "idx.g1": {
+  "hu": "Nyilvános",
+  "en": "Public"
+ },
+ "idx.g2": {
+  "hu": "Alkalmazás",
+  "en": "App"
+ },
+ "idx.g3": {
+  "hu": "Üres és különleges állapotok",
+  "en": "Empty and special states"
+ },
+ "idx.h1": {
+  "hu": "OraNow – dizájn-mockupok",
+  "en": "OraNow – design mockups"
+ },
+ "idx.hol": {
+  "hu": "Szünet · ma nincs tanítás",
+  "en": "Holiday · no school today"
+ },
+ "idx.hol.d": {
+  "hu": "Őszinte állapot, visszaszámlálás a tanévkezdésig",
+  "en": "Honest state, countdown to school"
+ },
+ "idx.landing": {
+  "hu": "Nyitóoldal",
+  "en": "Landing"
+ },
+ "idx.landing.d": {
+  "hu": "Bemutató, CTA, telefon-előnézet, heti rács",
+  "en": "Pitch, CTA, phone preview, week grid"
+ },
+ "idx.lead": {
+  "hu": "Statikus, reszponzív mockupok a tokens.css és components.css alapján. HU/EN váltó és téma jobb felül; sötét módhoz az URL végére: ?theme=dark, angolhoz: ?lang=en.",
+  "en": "Static, responsive mockups built on tokens.css and components.css. HU/EN switch and theme at the top right; for dark mode append ?theme=dark, for English ?lang=en."
+ },
+ "idx.set": {
+  "hu": "Beállítások",
+  "en": "Settings"
+ },
+ "idx.set.d": {
+  "hu": "Nyelv, téma, szünetek, adatok",
+  "en": "Language, theme, breaks, data"
+ },
+ "idx.today": {
+  "hu": "Ma · óra közben",
+  "en": "Today · during a lesson"
+ },
+ "idx.today.d": {
+  "hu": "Most / következő / később, élő számláló és terem",
+  "en": "Now / next / later, live countdown and room"
+ },
+ "idx.week": {
+  "hu": "Hét rács",
+  "en": "Week grid"
+ },
+ "idx.week.d": {
+  "hu": "Ma kiemelve, jelenlegi óra kerettel",
+  "en": "Today highlighted, current lesson ringed"
+ },
+ "imp.bad": {
+  "hu": "Ez a fájl nem érvényes OraNow-órarend.",
+  "en": "This file is not a valid OraNow timetable."
+ },
+ "imp.confirm": {
+  "hu": "A betöltés felülírja az ezen az eszközön lévő órarendet. Folytatod?",
+  "en": "Import replaces the timetable on this device. Continue?"
+ },
+ "imp.ok": {
+  "hu": "Az órarend betöltve.",
+  "en": "Timetable imported."
+ },
+ "lp.bell": {
+  "hu": "Csengetés 10:35-kor",
+  "en": "Bell at 10:35"
+ },
+ "lp.cta1": {
+  "hu": "Órarend létrehozása",
+  "en": "Create my timetable"
+ },
+ "lp.cta2": {
+  "hu": "Megnézem egy példán",
+  "en": "See an example"
+ },
+ "lp.eduw": {
+  "hu": "Egy EDUW-oldal",
+  "en": "An EDUW site"
+ },
+ "lp.f.h": {
+  "hu": "Reggeltől estig ugyanaz az egy kérdés.",
+  "en": "The same question, morning to evening."
+ },
+ "lp.f.l": {
+  "hu": "Az OraNow csak az iskolai napról szól: nem jegykönyv, nem chat, nem e-KRÉTA-másolat.",
+  "en": "OraNow is only about the school day: not a grade book, not a chat, not a copy of your school's system."
+ },
+ "lp.f1": {
+  "hu": "Ma: most, következő, később",
+  "en": "Today: now, next, later"
+ },
+ "lp.f1d": {
+  "hu": "Nagy számláló az óra végéig, a terem és a következő óra – egy érintésre.",
+  "en": "A big countdown to the end of the lesson, the room, and what comes next, in one tap."
+ },
+ "lp.f2": {
+  "hu": "Heti rács",
+  "en": "Week grid"
+ },
+ "lp.f2d": {
+  "hu": "Az egész hét egy képernyőn. A mai nap kiemelve, a színek csak a szélén.",
+  "en": "The whole week on one screen. Today is highlighted, colours stay on the edge."
+ },
+ "lp.f3": {
+  "hu": "Saját csengetési rend",
+  "en": "Your own bell times"
+ },
+ "lp.f3d": {
+  "hu": "Magyar alapsablon, amit percre átírhatsz: nulladik óra, dupla óra, rövidített nap.",
+  "en": "A Hungarian default you can edit to the minute: zero period, double lessons, short days."
+ },
+ "lp.f4": {
+  "hu": "Világos és sötét téma",
+  "en": "Light and dark"
+ },
+ "lp.f4d": {
+  "hu": "Reggel és este is kényelmes, és a rendszer beállítását követi.",
+  "en": "Comfortable in the morning and at night, and it follows your system setting."
+ },
+ "lp.fin.h": {
+  "hu": "Holnap már tudni fogod, melyik terem.",
+  "en": "Tomorrow you'll know which room."
+ },
+ "lp.fin.p": {
+  "hu": "Ingyenes, regisztráció nélkül. Az első órarend pár perc.",
+  "en": "Free, no sign-up. Your first timetable takes a few minutes."
+ },
+ "lp.free": {
+  "hu": "Ingyenes",
+  "en": "Free"
+ },
+ "lp.h.h": {
+  "hu": "Pár perc alatt kész.",
+  "en": "Ready in a few minutes."
+ },
+ "lp.h1a": {
+  "hu": "Mi a következő óra,",
+  "en": "What's next,"
+ },
+ "lp.h1b": {
+  "hu": "és <em>hol</em> van?",
+  "en": "and <em>where</em> is it?"
+ },
+ "lp.kicker": {
+  "hu": "iskolásoknak, regisztráció nélkül",
+  "en": "for students, no sign-up"
+ },
+ "lp.lead": {
+  "hu": "Az OraNow egyetlen pillantássá alakítja az órarendedet: mi van most, mi jön, melyik teremben, és hány perc van még a csengőig.",
+  "en": "OraNow turns your timetable into one glance: what is on now, what comes next, which room, and how many minutes are left before the bell."
+ },
+ "lp.legal1": {
+  "hu": "Adatkezelés",
+  "en": "Data handling"
+ },
+ "lp.legal2": {
+  "hu": "Felhasználási feltételek",
+  "en": "Terms"
+ },
+ "lp.legal3": {
+  "hu": "Kapcsolat",
+  "en": "Contact"
+ },
+ "lp.min": {
+  "hu": "perc múlva",
+  "en": "min to go"
+ },
+ "lp.nav1": {
+  "hu": "Mit tud?",
+  "en": "Features"
+ },
+ "lp.nav2": {
+  "hu": "Hogyan működik?",
+  "en": "How it works"
+ },
+ "lp.nav3": {
+  "hu": "Adatvédelem",
+  "en": "Privacy"
+ },
+ "lp.open": {
+  "hu": "Megnyitás",
+  "en": "Open the app"
+ },
+ "lp.p1": {
+  "hu": "Nincs fiók",
+  "en": "No account"
+ },
+ "lp.p2": {
+  "hu": "Offline is működik",
+  "en": "Works offline"
+ },
+ "lp.p3": {
+  "hu": "Magyar és angol",
+  "en": "Hungarian and English"
+ },
+ "lp.pr.h": {
+  "hu": "Nincs fiók. Az adataid nálad maradnak.",
+  "en": "No account. Your data stays with you."
+ },
+ "lp.pr1": {
+  "hu": "Az órarended csak a böngésződben van tárolva (localStorage).",
+  "en": "Your timetable is stored only in your browser (localStorage)."
+ },
+ "lp.pr2": {
+  "hu": "Internet nélkül is megnyílik, akár a metrón is.",
+  "en": "It opens without internet, even on the metro."
+ },
+ "lp.pr3": {
+  "hu": "Egy kattintással exportálhatod JSON-fájlba, és átviheted másik eszközre.",
+  "en": "Export it to a JSON file in one click and move it to another device."
+ },
+ "lp.s1": {
+  "hu": "Állítsd be a csengetést",
+  "en": "Set the bells"
+ },
+ "lp.s1d": {
+  "hu": "Indulj a magyar alapsablonból, és írd át a saját iskoládhoz.",
+  "en": "Start from the Hungarian default and adjust it to your school."
+ },
+ "lp.s2": {
+  "hu": "Helyezd el az órákat",
+  "en": "Place your lessons"
+ },
+ "lp.s2d": {
+  "hu": "Tantárgy, terem, szín. Elég a hétfővel kezdeni.",
+  "en": "Subject, room, colour. Starting with Monday is enough."
+ },
+ "lp.s3": {
+  "hu": "Nyisd meg, ha tudni akarod",
+  "en": "Open it when you need to know"
+ },
+ "lp.s3d": {
+  "hu": "A Ma nézet mindig azt mutatja, mi van most és mi jön.",
+  "en": "Today always shows what is on now and what comes next."
+ },
+ "lp.w.h": {
+  "hu": "A hét is egy pillantás.",
+  "en": "The week at a glance too."
+ },
+ "lp.w.p": {
+  "hu": "Az aktuális óra keretet kap, a lezajlottak halványabbak. Telefonon rövid nevek, gépen teljes nevek és termek.",
+  "en": "The current lesson gets a ring, finished ones fade. Short names on phones, full names and rooms on larger screens."
+ },
+ "nav.edit": {
+  "hu": "Szerkesztés",
+  "en": "Edit"
+ },
+ "nav.settings": {
+  "hu": "Beállítások",
+  "en": "Settings"
+ },
+ "nav.settings.aria": {
+  "hu": "Beállítások",
+  "en": "Settings"
+ },
+ "nav.today": {
+  "hu": "Ma",
+  "en": "Today"
+ },
+ "nav.week": {
+  "hu": "Hét",
+  "en": "Week"
+ },
+ "next.in": {
+  "hu": "{0} perc",
+  "en": "{0} min"
+ },
+ "next.in2": {
+  "hu": "múlva",
+  "en": "from now"
+ },
+ "now.badge": {
+  "hu": "Most",
+  "en": "Now"
+ },
+ "now.left": {
+  "hu": "Az óra végéig még",
+  "en": "Time left in this lesson"
+ },
+ "ntfy.body": {
+  "hu": "{0} · {1} · {2} perc múlva",
+  "en": "{0} · {1} · in {2} min"
+ },
+ "ntfy.d": {
+  "hu": "Böngészőértesítés a következő óra előtt. Csak akkor jelenik meg, ha az OraNow nyitva van, vagy a szolgáltatás elérhető. A naptárfájl ettől függetlenül is működik.",
+  "en": "A browser notification before the next lesson. It only appears while OraNow is open or its service worker is available. The calendar file works either way."
+ },
+ "ntfy.denied": {
+  "hu": "Az értesítést a böngésző letiltotta.",
+  "en": "The browser blocked notifications."
+ },
+ "ntfy.lead": {
+  "hu": "Hány perccel előtte",
+  "en": "How many minutes before"
+ },
+ "ntfy.min": {
+  "hu": "{0} perc",
+  "en": "{0} min"
+ },
+ "ntfy.title": {
+  "hu": "Emlékeztető",
+  "en": "Reminder"
+ },
+ "ntfy.title2": {
+  "hu": "Következő óra",
+  "en": "Next lesson"
+ },
+ "ov.add": {
+  "hu": "Kivétel",
+  "en": "Exception"
+ },
+ "ov.cancelled": {
+  "hu": "Elmarad",
+  "en": "Cancelled"
+ },
+ "ov.list": {
+  "hu": "Kivételek",
+  "en": "Exceptions"
+ },
+ "ov.moved": {
+  "hu": "Áthelyezve",
+  "en": "Moved"
+ },
+ "ov.none": {
+  "hu": "Nincs kivétel.",
+  "en": "No exceptions."
+ },
+ "ov.period": {
+  "hu": "Óra",
+  "en": "Period"
+ },
+ "ov.subject": {
+  "hu": "Név, ahogy beírod",
+  "en": "Name, as you type it"
+ },
+ "ov.substitute": {
+  "hu": "Helyettesítés",
+  "en": "Substitution"
+ },
+ "ov.to": {
+  "hu": "Ide kerül",
+  "en": "Moves to"
+ },
+ "period.n": {
+  "hu": "{0}. óra",
+  "en": "Period {0}"
+ },
+ "room.bio": {
+  "hu": "Bio-szertár",
+  "en": "Biology lab"
+ },
+ "room.bio.short": {
+  "hu": "Bio",
+  "en": "Bio"
+ },
+ "room.chem": {
+  "hu": "Kémia-labor",
+  "en": "Chem lab"
+ },
+ "room.chem.short": {
+  "hu": "Kém",
+  "en": "Che"
+ },
+ "room.eng": {
+  "hu": "5. terem",
+  "en": "Room 5"
+ },
+ "room.eng.short": {
+  "hu": "5",
+  "en": "5"
+ },
+ "room.form": {
+  "hu": "12. terem",
+  "en": "Room 12"
+ },
+ "room.form.short": {
+  "hu": "12",
+  "en": "12"
+ },
+ "room.hist": {
+  "hu": "14. terem",
+  "en": "Room 14"
+ },
+ "room.hist.short": {
+  "hu": "14",
+  "en": "14"
+ },
+ "room.hun": {
+  "hu": "8. terem",
+  "en": "Room 8"
+ },
+ "room.hun.short": {
+  "hu": "8",
+  "en": "8"
+ },
+ "room.it": {
+  "hu": "Infó terem",
+  "en": "IT room"
+ },
+ "room.it.short": {
+  "hu": "Infó",
+  "en": "IT"
+ },
+ "room.math": {
+  "hu": "12. terem",
+  "en": "Room 12"
+ },
+ "room.math.short": {
+  "hu": "12",
+  "en": "12"
+ },
+ "room.pe": {
+  "hu": "Tornaterem",
+  "en": "Gym"
+ },
+ "room.pe.short": {
+  "hu": "Torna",
+  "en": "Gym"
+ },
+ "room.phys": {
+  "hu": "Fizika-labor",
+  "en": "Physics lab"
+ },
+ "room.phys.short": {
+  "hu": "Fiz",
+  "en": "Phy"
+ },
+ "sec.after": {
+  "hu": "a szünet után",
+  "en": "after the break"
+ },
+ "sec.later": {
+  "hu": "Később ma",
+  "en": "Later today"
+ },
+ "sec.next": {
+  "hu": "Következő",
+  "en": "Next"
+ },
+ "sec.past": {
+  "hu": "Lezajlott órák",
+  "en": "Finished lessons"
+ },
+ "set.about": {
+  "hu": "OraNow · Egy EDUW-oldal · a Csengetési rend alapja tipikus magyar iskolai sablon, nem hivatalos adat.",
+  "en": "OraNow · an EDUW site · the default bell times are a typical Hungarian school template, not official data."
+ },
+ "set.addbreak": {
+  "hu": "Szünet hozzáadása",
+  "en": "Add a break"
+ },
+ "set.auto": {
+  "hu": "Automatikus",
+  "en": "Automatic"
+ },
+ "set.bl": {
+  "hu": "Megnevezés",
+  "en": "Label"
+ },
+ "set.blph": {
+  "hu": "pl. Őszi szünet",
+  "en": "e.g. Autumn break"
+ },
+ "set.break.err": {
+  "hu": "Az utolsó nap nem lehet az első előtt.",
+  "en": "The last day cannot be before the first."
+ },
+ "set.breaks": {
+  "hu": "Szünetek és tanítás nélküli napok",
+  "en": "Breaks and days off"
+ },
+ "set.breaksd": {
+  "hu": "Ezeken a napokon a Ma nézet azt mutatja, hogy nincs tanítás.",
+  "en": "On these days the Today view says there is no school."
+ },
+ "set.confirm": {
+  "hu": "Biztosan törlöd az összes órarendet erről az eszközről? Ezt nem lehet visszavonni. Ha utána bekapcsolod a szinkront, a fiókban lévő másolatot is ez váltja fel.",
+  "en": "Delete every timetable on this device? This cannot be undone. If you turn sync on afterwards, this also replaces the copy in your account."
+ },
+ "set.danger": {
+  "hu": "Veszélyes zóna",
+  "en": "Danger zone"
+ },
+ "set.dangerd": {
+  "hu": "Az összes órarend-adat törlése erről az eszközről. Előbb exportálj!",
+  "en": "Delete all timetable data from this device. Export first!"
+ },
+ "set.dark": {
+  "hu": "Sötét",
+  "en": "Dark"
+ },
+ "set.data": {
+  "hu": "Adataid",
+  "en": "Your data"
+ },
+ "set.delete": {
+  "hu": "Minden adat törlése",
+  "en": "Delete all data"
+ },
+ "set.deleted": {
+  "hu": "Az adatok törölve erről az eszközről.",
+  "en": "Data deleted from this device."
+ },
+ "set.export": {
+  "hu": "Exportálás",
+  "en": "Export"
+ },
+ "set.exportbtn": {
+  "hu": "JSON letöltése",
+  "en": "Download JSON"
+ },
+ "set.exportd": {
+  "hu": "Letöltés JSON-fájlként, hogy átvihesd másik eszközre.",
+  "en": "Download as a JSON file to move it to another device."
+ },
+ "set.first": {
+  "hu": "A hét első napja",
+  "en": "First day of the week"
+ },
+ "set.firstd": {
+  "hu": "A Hét nézetben ezzel kezdődik a rács.",
+  "en": "The Week view starts with this day."
+ },
+ "set.from": {
+  "hu": "Első nap",
+  "en": "First day"
+ },
+ "set.general": {
+  "hu": "Általános",
+  "en": "General"
+ },
+ "set.h1": {
+  "hu": "Beállítások",
+  "en": "Settings"
+ },
+ "set.import": {
+  "hu": "Importálás",
+  "en": "Import"
+ },
+ "set.importbtn": {
+  "hu": "Fájl kiválasztása",
+  "en": "Choose file"
+ },
+ "set.importd": {
+  "hu": "Egy korábban mentett OraNow-fájl betöltése.",
+  "en": "Load a previously saved OraNow file."
+ },
+ "set.install": {
+  "hu": "Telepítés a kezdőképernyőre",
+  "en": "Add to home screen"
+ },
+ "set.installd": {
+  "hu": "A böngésző menüjében válaszd a „Hozzáadás a kezdőképernyőhöz” lehetőséget.",
+  "en": "Use “Add to Home screen” in your browser menu."
+ },
+ "set.lang": {
+  "hu": "Nyelv",
+  "en": "Language"
+ },
+ "set.langd": {
+  "hu": "A felület nyelve.",
+  "en": "Interface language."
+ },
+ "set.light": {
+  "hu": "Világos",
+  "en": "Light"
+ },
+ "set.mon": {
+  "hu": "Hétfő",
+  "en": "Monday"
+ },
+ "set.name": {
+  "hu": "Órarend neve",
+  "en": "Timetable name"
+ },
+ "set.nameph": {
+  "hu": "pl. 8.B",
+  "en": "e.g. 8.B"
+ },
+ "set.nameval": {
+  "hu": "8.B · 2026/27 őszi félév",
+  "en": "8.B · autumn term 2026/27"
+ },
+ "set.offline": {
+  "hu": "Offline is működik",
+  "en": "Works offline"
+ },
+ "set.privacy": {
+  "hu": "Nincs fiók, nincs szerver. Az órarended csak ebben a böngészőben van tárolva, és internet nélkül is működik.",
+  "en": "No account, no server. Your timetable is stored only in this browser and works offline."
+ },
+ "set.sat": {
+  "hu": "Szombat is",
+  "en": "Include Saturday"
+ },
+ "set.satd": {
+  "hu": "Hat napos rács, ha szombaton is van órád.",
+  "en": "Six-day grid if you have lessons on Saturday."
+ },
+ "set.sub": {
+  "hu": "Minden beállítás ezen az eszközön marad.",
+  "en": "Everything stays on this device."
+ },
+ "set.sun": {
+  "hu": "Vasárnap",
+  "en": "Sunday"
+ },
+ "set.theme": {
+  "hu": "Téma",
+  "en": "Theme"
+ },
+ "set.themed": {
+  "hu": "Az automatikus a rendszer beállítását követi.",
+  "en": "Automatic follows your system setting."
+ },
+ "set.to": {
+  "hu": "Utolsó nap",
+  "en": "Last day"
+ },
+ "share.banner": {
+  "hu": "Ezt az órarendet egy kóddal nyitottad meg. A saját, eszközön tárolt órarended nem változott.",
+  "en": "You opened this timetable with a code. Your own on-device timetable was not changed."
+ },
+ "share.copied": {
+  "hu": "A kód a vágólapra került.",
+  "en": "Code copied."
+ },
+ "share.copy": {
+  "hu": "Másolás",
+  "en": "Copy"
+ },
+ "share.create": {
+  "hu": "Kód készítése",
+  "en": "Create code"
+ },
+ "share.edit": {
+  "hu": "Szerkesztheti is",
+  "en": "Can edit"
+ },
+ "share.editable": {
+  "hu": "Szerkeszthető megosztás. A mentés a tulajdonos órarendjét frissíti.",
+  "en": "Shared with edit access. Saving updates the owner's timetable."
+ },
+ "share.lead": {
+  "hu": "Egy kód, amivel egy szülő vagy osztálytárs megnyithatja az órarendet. A kód titok, csak egyszer jelenik meg.",
+  "en": "A code a parent or classmate can open. It is a secret and is shown only once."
+ },
+ "share.missing": {
+  "hu": "A megosztás nem található, vagy vissza lett vonva.",
+  "en": "That share was not found, or it was revoked."
+ },
+ "share.once": {
+  "hu": "Másold ki most. Később csak visszavonni tudod, újra nem jelenik meg.",
+  "en": "Copy it now. Later you can only revoke it; it will not be shown again."
+ },
+ "share.open": {
+  "hu": "Megosztott órarend",
+  "en": "Shared timetable"
+ },
+ "share.readonly": {
+  "hu": "Csak megtekintés, szerkeszteni nem lehet.",
+  "en": "View only. Editing is turned off."
+ },
+ "share.revoke": {
+  "hu": "Visszavonás",
+  "en": "Revoke"
+ },
+ "share.title": {
+  "hu": "Megosztás",
+  "en": "Sharing"
+ },
+ "share.view": {
+  "hu": "Csak megtekintés",
+  "en": "View only"
+ },
+ "side.next": {
+  "hu": "Következő",
+  "en": "Next"
+ },
+ "sub.bio": {
+  "hu": "Biológia",
+  "en": "Biology"
+ },
+ "sub.bio.short": {
+  "hu": "Bio",
+  "en": "Bio"
+ },
+ "sub.chem": {
+  "hu": "Kémia",
+  "en": "Chemistry"
+ },
+ "sub.chem.short": {
+  "hu": "Kém",
+  "en": "Che"
+ },
+ "sub.eng": {
+  "hu": "Angol nyelv",
+  "en": "English"
+ },
+ "sub.eng.short": {
+  "hu": "Ang",
+  "en": "Eng"
+ },
+ "sub.form": {
+  "hu": "Osztályfőnöki",
+  "en": "Form period"
+ },
+ "sub.form.short": {
+  "hu": "Osz",
+  "en": "Form"
+ },
+ "sub.hist": {
+  "hu": "Történelem",
+  "en": "History"
+ },
+ "sub.hist.short": {
+  "hu": "Tör",
+  "en": "His"
+ },
+ "sub.hun": {
+  "hu": "Magyar nyelv és irodalom",
+  "en": "Hungarian"
+ },
+ "sub.hun.short": {
+  "hu": "Mag",
+  "en": "Hun"
+ },
+ "sub.it": {
+  "hu": "Informatika",
+  "en": "IT"
+ },
+ "sub.it.short": {
+  "hu": "Inf",
+  "en": "IT"
+ },
+ "sub.math": {
+  "hu": "Matematika",
+  "en": "Maths"
+ },
+ "sub.math.short": {
+  "hu": "Mat",
+  "en": "Mth"
+ },
+ "sub.pe": {
+  "hu": "Testnevelés",
+  "en": "PE"
+ },
+ "sub.pe.short": {
+  "hu": "TE",
+  "en": "PE"
+ },
+ "sub.phys": {
+  "hu": "Fizika",
+  "en": "Physics"
+ },
+ "sub.phys.short": {
+  "hu": "Fiz",
+  "en": "Phy"
+ },
+ "sync.auth": {
+  "hu": "Hibás e-mail vagy jelszó.",
+  "en": "Wrong email or password."
+ },
+ "sync.email": {
+  "hu": "E-mail",
+  "en": "Email"
+ },
+ "sync.err": {
+  "hu": "A szinkron nem sikerült. Az órarend helyben megmaradt.",
+  "en": "Sync failed. Your timetable is still saved on this device."
+ },
+ "sync.lead": {
+  "hu": "A szinkron nem kötelező. Fiók nélkül az órarend csak ezen az eszközön él, internet nélkül is.",
+  "en": "Sync is optional. Without an account the timetable stays on this device and works offline."
+ },
+ "sync.login": {
+  "hu": "Belépés",
+  "en": "Log in"
+ },
+ "sync.logout": {
+  "hu": "Kilépés",
+  "en": "Log out"
+ },
+ "sync.name": {
+  "hu": "Név",
+  "en": "Name"
+ },
+ "sync.need": {
+  "hu": "Előbb lépj be a fiókodba.",
+  "en": "Log in first."
+ },
+ "sync.now": {
+  "hu": "Szinkron most",
+  "en": "Sync now"
+ },
+ "sync.offline": {
+  "hu": "Nincs kapcsolat. A módosítás helyben megvan.",
+  "en": "You are offline. The change is saved on this device."
+ },
+ "sync.ok": {
+  "hu": "Szinkronizálva.",
+  "en": "Synced."
+ },
+ "sync.on": {
+  "hu": "Szinkron bekapcsolása",
+  "en": "Turn sync on"
+ },
+ "sync.ond": {
+  "hu": "Bejelentkezés után a módosítások felmennek a fiókodba.",
+  "en": "After you log in, changes are sent to your account."
+ },
+ "sync.password": {
+  "hu": "Jelszó",
+  "en": "Password"
+ },
+ "sync.pulled": {
+  "hu": "A másik eszköz frissebb példányát töltöttük be.",
+  "en": "Loaded the newer copy from another device."
+ },
+ "sync.signup": {
+  "hu": "Regisztráció",
+  "en": "Create account"
+ },
+ "sync.taken": {
+  "hu": "Ez az e-mail már foglalt.",
+  "en": "That email is already registered."
+ },
+ "sync.title": {
+  "hu": "Fiók és szinkron",
+  "en": "Account and sync"
+ },
+ "t.edit.bells": {
+  "hu": "Csengetési rend",
+  "en": "Bell times"
+ },
+ "t.edit.slots": {
+  "hu": "Órák elhelyezése",
+  "en": "Place lessons"
+ },
+ "t.index": {
+  "hu": "OraNow – dizájn-mockupok",
+  "en": "OraNow – design mockups"
+ },
+ "t.landing": {
+  "hu": "OraNow – az órarended, ami tudja, mi van most",
+  "en": "OraNow – the timetable that knows what's on now"
+ },
+ "t.settings": {
+  "hu": "Beállítások",
+  "en": "Settings"
+ },
+ "t.today": {
+  "hu": "Ma",
+  "en": "Today"
+ },
+ "t.week": {
+  "hu": "Heti órarend",
+  "en": "Week"
+ },
+ "tl.break": {
+  "hu": "{0} perc szünet",
+  "en": "{0} min break"
+ },
+ "today.eyebrow": {
+  "hu": "Ma",
+  "en": "Today"
+ },
+ "today.sum": {
+  "hu": "Ma {0} órád van · az utolsó {1}-kor ér véget",
+  "en": "{0} lessons today · the last one ends at {1}"
+ },
+ "tom.first": {
+  "hu": "Első óra 8:00",
+  "en": "First lesson 8:00"
+ },
+ "tom.start": {
+  "hu": "holnap",
+  "en": "tomorrow"
+ },
+ "tom.title": {
+  "hu": "Holnap · Csütörtök",
+  "en": "Tomorrow · Thursday"
+ },
+ "tt.add": {
+  "hu": "Második órarend",
+  "en": "Second timetable"
+ },
+ "tt.limit": {
+  "hu": "Két órarend lehet.",
+  "en": "You can keep two timetables."
+ },
+ "tt.remove": {
+  "hu": "Ennek törlése",
+  "en": "Delete this one"
+ },
+ "tt.switch": {
+  "hu": "Órarend",
+  "en": "Timetable"
+ },
+ "tt.untitled": {
+  "hu": "Névtelen órarend",
+  "en": "Untitled timetable"
+ },
+ "unit.mmss": {
+  "hu": "perc : mp",
+  "en": "min : sec"
+ },
+ "wk.eyebrow": {
+  "hu": "Heti órarend",
+  "en": "Weekly timetable"
+ },
+ "wk.h1": {
+  "hu": "Ez a hét",
+  "en": "This week"
+ },
+ "wk.other": {
+  "hu": "Másik hét",
+  "en": "Another week"
+ },
+ "wk.range": {
+  "hu": "2026. december 7–11.",
+  "en": "7–11 December 2026"
+ },
+ "wk.sat": {
+  "hu": "A szombat ki van kapcsolva. Bekapcsolhatod a Beállításokban.",
+  "en": "Saturday is turned off. You can turn it on in Settings."
+ },
+ "wk.sat.on": {
+  "hu": "A szombat be van kapcsolva.",
+  "en": "Saturday is turned on."
+ },
+ "wk.this": {
+  "hu": "Ez a hét",
+  "en": "This week"
+ },
+ "wk.title": {
+  "hu": "Heti órarend",
+  "en": "This week"
+ }
+}

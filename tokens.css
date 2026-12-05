@@ -1,0 +1,104 @@
+/* OraNow design tokens — EDUW family. Light default; dark via [data-theme="dark"] or prefers-color-scheme. */
+@font-face{font-family:"Outfit";src:url("fonts/outfit-var.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Fraunces";src:url("fonts/fraunces-var.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+
+:root{
+  color-scheme:light;
+  /* Notebook paper */
+  --ora-bg:#f6f2e8;
+  --ora-surface:#fffdf8;
+  --ora-surface-2:#faf6ec;
+  --ora-sunken:#ece7da;
+  --ora-border:#e3ddcd;
+  --ora-border-strong:#c9c1ac;
+  --ora-rule:#d9e1ea;          /* ruled-paper lines: decorative only */
+  --ora-margin:#e3a59c;        /* notebook margin line: decorative only */
+  --ora-overlay:rgba(29,34,48,.5);
+
+  /* Ink */
+  --ora-ink:#1d2230;
+  --ora-ink-2:#4a5060;
+  --ora-ink-3:#646a78;
+
+  /* Brand: fountain-pen indigo */
+  --ora-accent:#3a3fa3;
+  --ora-accent-hover:#2d3182;
+  --ora-accent-soft:#e4e6f8;
+  --ora-accent-ink:#2f3392;
+  --ora-on-accent:#ffffff;
+
+  /* Status */
+  --ora-live:#b8402c;          /* "now" dot / live timer */
+  --ora-ok:#2d7a4f;  --ora-ok-soft:#e1f0e7;   --ora-ok-ink:#1f5c3a;
+  --ora-warn:#b86e00; --ora-warn-soft:#fbefd3; --ora-warn-ink:#7a4a00;   /* holiday / breaks */
+  --ora-neg:#a3281c; --ora-neg-soft:#f8e3df;
+
+  /* Subject colours: ONLY for left edges and dots (>=3.7:1 on surface) */
+  --ora-sc-coral:#cf4b3f; --ora-sc-orange:#c76a12; --ora-sc-olive:#5f8a2a; --ora-sc-teal:#17847d;
+  --ora-sc-sky:#2680c2;   --ora-sc-pink:#c44a86;   --ora-sc-plum:#8a4fb0;  --ora-sc-stone:#7b6a58;
+  --ora-sc-gold:#a37a00;  --ora-sc-slate:#4f6b8a;
+
+  /* Type */
+  --ora-font-body:"Outfit",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --ora-font-display:"Fraunces",Georgia,"Times New Roman",serif;
+  --ora-text-xs:.75rem; --ora-text-sm:.875rem; --ora-text-base:1rem; --ora-text-lg:1.125rem;
+  --ora-text-xl:1.375rem; --ora-text-2xl:1.75rem; --ora-text-3xl:2.25rem; --ora-text-4xl:3rem;
+  --ora-text-display:clamp(2.5rem,6vw + .5rem,4.5rem);
+  --ora-text-time:clamp(2.6rem,12vw,4rem);          /* countdown */
+  --ora-leading-tight:1.1; --ora-leading-body:1.55;
+
+  /* Spacing (4px base) */
+  --ora-s-1:4px; --ora-s-2:8px; --ora-s-3:12px; --ora-s-4:16px; --ora-s-5:20px; --ora-s-6:24px; --ora-s-8:32px; --ora-s-10:40px; --ora-s-12:48px; --ora-s-16:64px; --ora-s-20:80px;
+  --ora-line:28px;             /* ruled-paper line spacing */
+
+  /* Radius */
+  --ora-r-xs:6px; --ora-r-sm:10px; --ora-r-md:14px; --ora-r-lg:20px; --ora-r-pill:999px;
+
+  /* Shadow (warm) */
+  --ora-shadow-sm:0 1px 2px rgba(60,50,20,.07),0 1px 1px rgba(60,50,20,.04);
+  --ora-shadow-md:0 8px 22px -8px rgba(60,50,20,.18),0 2px 6px rgba(60,50,20,.06);
+  --ora-shadow-lg:0 26px 60px -18px rgba(40,32,10,.3),0 6px 16px rgba(40,32,10,.08);
+  --ora-focus:0 0 0 3px rgba(58,63,163,.38);
+
+  /* Layout */
+  --ora-sidebar-w:240px; --ora-content-max:1180px; --ora-bottombar-h:68px;
+  --ora-ease:cubic-bezier(.2,.7,.2,1); --ora-t-fast:120ms; --ora-t-base:200ms;
+}
+
+[data-theme="dark"]{
+  color-scheme:dark;
+  --ora-bg:#12141b; --ora-surface:#1a1d26; --ora-surface-2:#20242f; --ora-sunken:#0e1016;
+  --ora-border:#2a2f3b; --ora-border-strong:#3f4554; --ora-rule:#1f2430; --ora-margin:#7d4a44; --ora-overlay:rgba(0,0,0,.66);
+  --ora-ink:#ece9e1; --ora-ink-2:#b9bcc6; --ora-ink-3:#8c919e;
+  --ora-accent:#9ba7ff; --ora-accent-hover:#b4bdff; --ora-accent-soft:#262b52; --ora-accent-ink:#b9c2ff; --ora-on-accent:#10123a;
+  --ora-live:#ff8f78;
+  --ora-ok:#6fcf9b; --ora-ok-soft:#1d3a2b; --ora-ok-ink:#6fcf9b;
+  --ora-warn:#e8b45a; --ora-warn-soft:#3b2f14; --ora-warn-ink:#e8b45a;
+  --ora-neg:#f2988c; --ora-neg-soft:#43211d;
+  --ora-sc-coral:#ff8a78; --ora-sc-orange:#f0a24a; --ora-sc-olive:#a2cf6a; --ora-sc-teal:#4fc9bf;
+  --ora-sc-sky:#6db8f2; --ora-sc-pink:#f08cc0; --ora-sc-plum:#c79bec; --ora-sc-stone:#b8a691; --ora-sc-gold:#e0b84a; --ora-sc-slate:#8fb0d4;
+  --ora-shadow-sm:0 1px 2px rgba(0,0,0,.45);
+  --ora-shadow-md:0 10px 26px -10px rgba(0,0,0,.65);
+  --ora-shadow-lg:0 30px 70px -18px rgba(0,0,0,.8);
+  --ora-focus:0 0 0 3px rgba(155,167,255,.45);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --ora-bg:#12141b; --ora-surface:#1a1d26; --ora-surface-2:#20242f; --ora-sunken:#0e1016;
+    --ora-border:#2a2f3b; --ora-border-strong:#3f4554; --ora-rule:#1f2430; --ora-margin:#7d4a44; --ora-overlay:rgba(0,0,0,.66);
+    --ora-ink:#ece9e1; --ora-ink-2:#b9bcc6; --ora-ink-3:#8c919e;
+    --ora-accent:#9ba7ff; --ora-accent-hover:#b4bdff; --ora-accent-soft:#262b52; --ora-accent-ink:#b9c2ff; --ora-on-accent:#10123a;
+    --ora-live:#ff8f78;
+    --ora-ok:#6fcf9b; --ora-ok-soft:#1d3a2b; --ora-ok-ink:#6fcf9b;
+    --ora-warn:#e8b45a; --ora-warn-soft:#3b2f14; --ora-warn-ink:#e8b45a;
+    --ora-neg:#f2988c; --ora-neg-soft:#43211d;
+    --ora-sc-coral:#ff8a78; --ora-sc-orange:#f0a24a; --ora-sc-olive:#a2cf6a; --ora-sc-teal:#4fc9bf;
+    --ora-sc-sky:#6db8f2; --ora-sc-pink:#f08cc0; --ora-sc-plum:#c79bec; --ora-sc-stone:#b8a691; --ora-sc-gold:#e0b84a; --ora-sc-slate:#8fb0d4;
+    --ora-shadow-sm:0 1px 2px rgba(0,0,0,.45);
+    --ora-shadow-md:0 10px 26px -10px rgba(0,0,0,.65);
+    --ora-shadow-lg:0 30px 70px -18px rgba(0,0,0,.8);
+    --ora-focus:0 0 0 3px rgba(155,167,255,.45);
+  }
+}
+@media (prefers-reduced-motion:reduce){:root{--ora-t-fast:0ms;--ora-t-base:0ms}}
