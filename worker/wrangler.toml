@@ -12,5 +12,5 @@ enabled = true
 [[d1_databases]]
 binding = "DB"
 database_name = "oranow"
-database_id = "00000000-0000-0000-0000-000000000001"
+database_id = "865bde0d-9f8b-4960-b9d5-63f85109f6f8"
 migrations_dir = "migrations"
