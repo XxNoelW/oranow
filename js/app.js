@@ -1,4 +1,4 @@
-import { activeTimetable, addBell, addTimetable, applyTemplate, createDefault, lessonOwner, moveBell, removeBell, removeDue, removeLesson, removeOverride, removeSubject, removeTimetable, setZeroPeriod, touch, upsertDue, upsertLesson, upsertOverride, upsertSubject, validateImport } from './model.js';
+import { activeTimetable, addBell, addTimetable, applyTemplate, createDefault, lessonOwner, moveBell, removeBell, removeDue, removeLesson, removeOverride, removeSpecial, removeSubject, removeTimetable, setZeroPeriod, SPECIAL_KINDS, touch, upsertDue, upsertLesson, upsertOverride, upsertSpecial, upsertSubject, validateImport } from './model.js';
 import { anchorForLetter, canonicalTime, computeDay, parseTime } from './time.js';
 import { buildIcs } from './ics.js';
 import { applyStatic, getLang, setLang, t } from './i18n.js';
@@ -20,7 +20,14 @@ const ui = {
   slotCycle: 'all',
   sharePerm: 'view',
   user: null,
-  shares: []
+  shares: [],
+  calTest: 0,
+  calSpecial: 0,
+  hwDoneOpen: false,
+  testPastOpen: false,
+  spPastOpen: false,
+  dueEdit: null,
+  spEdit: null
 };
 
 let shared = null;
@@ -43,6 +50,7 @@ function route() {
   const parts = (location.hash || '#/today').replace(/^#\/?/, '').split('/').filter(Boolean);
   if (parts[0] === 'share' && parts[1]) return { name: 'share', code: decodeURIComponent(parts.slice(1).join('/')) };
   if (parts[0] === 'edit') return { name: 'edit', step: parts[1] === 'slots' ? 'slots' : 'bells' };
+  if (parts[0] === 'planner') return { name: 'planner', tab: parts[1] === 'tests' ? 'tests' : 'homework' };
   if (parts[0] === 'week' || parts[0] === 'settings') return { name: parts[0] };
   return { name: 'today' };
 }
@@ -116,7 +124,7 @@ function draw() {
     if (on) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');
   });
-  const titles = { today: 't.today', week: 't.week', settings: 't.settings' };
+  const titles = { today: 't.today', week: 't.week', settings: 't.settings', planner: 't.planner' };
   const key = here.name === 'edit' ? (here.step === 'slots' ? 't.edit.slots' : 't.edit.bells') : (titles[view] || 't.today');
   document.title = 'OraNow – ' + t(key);
   const box = document.getElementById('account-box');
@@ -230,6 +238,7 @@ function onClick(event) {
   if (button.hasAttribute('data-lang-set')) {
     setLang(button.getAttribute('data-lang-set'));
     envNow().settings.lang = getLang();
+    envNow().settings.langPicked = true;
     persist();
     draw();
     return;
@@ -318,8 +327,55 @@ function onClick(event) {
     draw();
     return;
   }
-  if (act === 'due-add') { openDueModal(); return; }
+  if (act === 'due-add') { openDueModal({ choose: true }); return; }
+  if (act === 'hw-add') { openDueModal({ kind: 'homework' }); return; }
+  if (act === 'test-add') { openDueModal({ kind: 'test' }); return; }
+  if (act === 'due-edit') {
+    const item = (tt.dueItems || []).find((due) => due.id === button.getAttribute('data-id'));
+    if (item) openDueModal({ kind: item.kind, item });
+    return;
+  }
   if (act === 'save-due') { saveDueModal(); return; }
+  if (act === 'del-due') {
+    if (ui.dueEdit && ui.dueEdit.id && window.confirm(t('pl.delask'))) {
+      removeDue(tt, ui.dueEdit.id);
+      persist();
+      closeModal();
+      draw();
+    }
+    return;
+  }
+  if (act === 'sp-add') { openSpecialModal(null, stateNow().dateKey); return; }
+  if (act === 'sp-edit') { openSpecialModal(button.getAttribute('data-id'), null); return; }
+  if (act === 'save-sp') { saveSpecialModal(); return; }
+  if (act === 'del-sp') {
+    if (ui.spEdit && window.confirm(t('pl.delask'))) {
+      removeSpecial(tt, ui.spEdit);
+      persist();
+      closeModal();
+      draw();
+    }
+    return;
+  }
+  if (act === 'cal-month') {
+    const key = button.getAttribute('data-cal') === 'special' ? 'calSpecial' : 'calTest';
+    const dir = Number(button.getAttribute('data-dir'));
+    ui[key] = dir === 0 ? 0 : ui[key] + dir;
+    draw();
+    return;
+  }
+  if (act === 'cal-pick') {
+    if (readOnly()) return;
+    const date = button.getAttribute('data-date');
+    if (button.getAttribute('data-cal') === 'special') {
+      const existing = (tt.specialDays || []).find((d) => d.from <= date && date <= d.to);
+      openSpecialModal(existing ? existing.id : null, date);
+    } else openDueModal({ kind: 'test', date });
+    return;
+  }
+  if (act === 'hw-done') { ui.hwDoneOpen = !ui.hwDoneOpen; draw(); return; }
+  if (act === 'test-past') { ui.testPastOpen = !ui.testPastOpen; draw(); return; }
+  if (act === 'sp-past') { ui.spPastOpen = !ui.spPastOpen; draw(); return; }
   if (act === 'override') { openOverrideModal(Number(button.getAttribute('data-period')) || 1); return; }
   if (act === 'save-override') { saveOverrideModal(); return; }
   if (act === 'del-override') { removeOverride(tt, button.getAttribute('data-id')); persist(); draw(); return; }
@@ -467,21 +523,69 @@ function saveSubjectModal() {
   draw();
 }
 
-function openDueModal() {
-  const options = ttNow().subjects.map((sub) => `<option value="${escapeAttr(sub.id)}">${escapeAttr(sub.name)}</option>`).join('');
-  openModal(t('due.add'), `<div class="field"><label for="due-title">${t('due.titleph')}</label><input class="input" id="due-title"></div><div class="form-grid cols-2"><div class="field"><label for="due-kind">${t('due.kind')}</label><select class="select" id="due-kind"><option value="homework">${t('due.hw')}</option><option value="test">${t('due.test')}</option></select></div><div class="field"><label for="due-date">${t('due.when')}</label><input class="input" id="due-date" type="date" value="${stateNow().dateKey}"></div></div><div class="field"><label for="due-sub">${t('f.subject')}</label><select class="select" id="due-sub"><option value=""></option>${options}</select></div><div class="field"><label for="due-note">${t('f.note')}</label><textarea class="textarea" id="due-note"></textarea></div>`, `<button class="btn btn-secondary" type="button" data-act="close">${t('btn.cancel')}</button><button class="btn btn-primary" type="button" data-act="save-due">${t('btn.save')}</button>`);
+/** Homework or test form. opts: { kind, item, date, choose } – choose shows a homework/test picker. */
+function openDueModal(opts) {
+  const tt = ttNow();
+  const item = opts.item || null;
+  const kind = item ? item.kind : (opts.kind === 'test' ? 'test' : 'homework');
+  ui.dueEdit = { id: item ? item.id : null, kind, choose: !!opts.choose };
+  const options = tt.subjects.map((sub) => `<option value="${escapeAttr(sub.id)}" ${item && item.subjectId === sub.id ? 'selected' : ''}>${escapeAttr(sub.name)}</option>`).join('');
+  const isTest = kind === 'test';
+  const date = item ? item.due : (opts.date || (isTest ? stateNow().dateKey : addDaysKey(stateNow().dateKey, 1)));
+  const picker = opts.choose ? `<div class="field"><label for="due-kind">${t('due.kind')}</label><select class="select" id="due-kind"><option value="homework">${t('due.hw')}</option><option value="test">${t('due.test')}</option></select></div>` : '';
+  const title = item ? t(isTest ? 'pl.test.edit' : 'pl.hw.edit') : (opts.choose ? t('due.add') : t(isTest ? 'pl.test.add' : 'pl.hw.add'));
+  openModal(title, `${picker}<div class="field"><label for="due-title">${t(isTest && !opts.choose ? 'pl.test.what' : 'pl.hw.what')}</label><input class="input" id="due-title" maxlength="60" placeholder="${escapeAttr(t(isTest && !opts.choose ? 'pl.test.whatph' : 'pl.hw.whatph'))}" value="${escapeAttr(item ? item.title : '')}"></div><div class="form-grid cols-2"><div class="field"><label for="due-sub">${t('f.subject')}</label><select class="select" id="due-sub"><option value=""></option>${options}</select></div><div class="field"><label for="due-date">${t(isTest && !opts.choose ? 'pl.test.date' : 'pl.handin.label')}</label><input class="input" id="due-date" type="date" value="${escapeAttr(date)}"></div></div><div class="field"><label for="due-note">${t('f.note')}</label><textarea class="textarea" id="due-note" maxlength="200" placeholder="${escapeAttr(t(isTest ? 'pl.test.noteph' : 'pl.hw.noteph'))}">${escapeAttr(item ? item.note : '')}</textarea></div>`, `${item ? `<button class="btn btn-danger" type="button" data-act="del-due">${t('pl.delete')}</button>` : `<button class="btn btn-secondary" type="button" data-act="close">${t('btn.cancel')}</button>`}<button class="btn btn-primary" type="button" data-act="save-due">${t('btn.save')}</button>`);
+}
+
+function addDaysKey(key, days) {
+  const d = new Date(Date.UTC(Number(key.slice(0, 4)), Number(key.slice(5, 7)) - 1, Number(key.slice(8, 10)) + days, 12));
+  return d.toISOString().slice(0, 10);
 }
 
 function saveDueModal() {
   const modal = document.getElementById('modal');
-  const result = upsertDue(ttNow(), {
+  const tt = ttNow();
+  const edit = ui.dueEdit || { kind: 'homework' };
+  const old = edit.id ? (tt.dueItems || []).find((d) => d.id === edit.id) : null;
+  const picked = modal.querySelector('#due-kind');
+  const result = upsertDue(tt, {
+    id: edit.id || undefined,
     title: modal.querySelector('#due-title').value,
-    kind: modal.querySelector('#due-kind').value,
+    kind: picked ? picked.value : edit.kind,
     due: modal.querySelector('#due-date').value,
     subjectId: modal.querySelector('#due-sub').value,
-    note: modal.querySelector('#due-note').value
+    note: modal.querySelector('#due-note').value,
+    done: old ? old.done : false
   });
-  if (!result.ok) { flash(t('due.need'), 'err'); return; }
+  if (!result.ok) { flash(t('due.need'), 'err'); draw(); return; }
+  ui.dueEdit = null;
+  persist();
+  closeModal();
+  draw();
+}
+
+function openSpecialModal(id, date) {
+  const item = id ? (ttNow().specialDays || []).find((d) => d.id === id) : null;
+  ui.spEdit = item ? item.id : null;
+  const kinds = SPECIAL_KINDS.map((k) => `<option value="${k}" ${(item ? item.kind : 'trip') === k ? 'selected' : ''}>${t('pl.sp.kind.' + k)}</option>`).join('');
+  const from = item ? item.from : date;
+  const to = item ? item.to : date;
+  openModal(item ? t('pl.sp.edit') : t('pl.sp.add'), `<div class="field"><label for="sp-title">${t('pl.sp.what')}</label><input class="input" id="sp-title" maxlength="60" placeholder="${escapeAttr(t('pl.sp.whatph'))}" value="${escapeAttr(item ? item.title : '')}"></div><div class="field"><label for="sp-kind">${t('due.kind')}</label><select class="select" id="sp-kind">${kinds}</select></div><div class="form-grid cols-2"><div class="field"><label for="sp-from">${t('pl.sp.from')}</label><input class="input" id="sp-from" type="date" value="${escapeAttr(from)}"></div><div class="field"><label for="sp-to">${t('pl.sp.to')}</label><input class="input" id="sp-to" type="date" value="${escapeAttr(to)}"></div></div><div class="field"><label for="sp-note">${t('f.note')}</label><textarea class="textarea" id="sp-note" maxlength="200" placeholder="${escapeAttr(t('pl.sp.noteph'))}">${escapeAttr(item ? item.note : '')}</textarea></div>`, `${item ? `<button class="btn btn-danger" type="button" data-act="del-sp">${t('pl.delete')}</button>` : `<button class="btn btn-secondary" type="button" data-act="close">${t('btn.cancel')}</button>`}<button class="btn btn-primary" type="button" data-act="save-sp">${t('btn.save')}</button>`);
+}
+
+function saveSpecialModal() {
+  const modal = document.getElementById('modal');
+  const from = modal.querySelector('#sp-from').value;
+  const result = upsertSpecial(ttNow(), {
+    id: ui.spEdit || undefined,
+    title: modal.querySelector('#sp-title').value,
+    kind: modal.querySelector('#sp-kind').value,
+    from,
+    to: modal.querySelector('#sp-to').value || from,
+    note: modal.querySelector('#sp-note').value
+  });
+  if (!result.ok) { flash(t(result.code === 'range' ? 'pl.sp.badrange' : 'due.need'), 'err'); draw(); return; }
+  ui.spEdit = null;
   persist();
   closeModal();
   draw();
@@ -641,7 +745,7 @@ function bootQuery() {
   const params = new URLSearchParams(location.search);
   const env = current();
   let changed = false;
-  if (params.get('lang') === 'en' || params.get('lang') === 'hu') { env.settings.lang = params.get('lang'); changed = true; }
+  if (params.get('lang') === 'en' || params.get('lang') === 'hu') { env.settings.lang = params.get('lang'); env.settings.langPicked = true; changed = true; }
   if (params.get('theme') === 'dark' || params.get('theme') === 'light' || params.get('theme') === 'auto') {
     env.settings.theme = params.get('theme');
     changed = true;

@@ -4,9 +4,9 @@ import { current, save } from './store.js';
 
 const env = current();
 const params = new URLSearchParams(location.search);
-if (params.get('lang') === 'en' || params.get('lang') === 'hu') env.settings.lang = params.get('lang');
+if (params.get('lang') === 'en' || params.get('lang') === 'hu') { env.settings.lang = params.get('lang'); env.settings.langPicked = true; }
 if (params.get('theme') === 'dark' || params.get('theme') === 'light' || params.get('theme') === 'auto') env.settings.theme = params.get('theme');
-setLang(env.settings.lang || 'hu');
+setLang(env.settings.lang || 'en');
 applyTheme(env.settings.theme || 'auto');
 applyStatic(document);
 if (params.get('lang') || params.get('theme')) save();
@@ -16,6 +16,7 @@ document.addEventListener('click', (event) => {
   const theme = event.target.closest('[data-theme-toggle]');
   if (lang) {
     env.settings.lang = lang.getAttribute('data-lang-set');
+    env.settings.langPicked = true;
     setLang(env.settings.lang);
     save();
     applyStatic(document);

@@ -1,4 +1,5 @@
 import { COLORS, orderedBells } from './model.js';
+import { plannerPage, specialNotice } from './planner.js';
 import {
   addDays,
   formatClock,
@@ -130,7 +131,7 @@ function dueCard(t, tt, todayKey, readOnly) {
     const sub = subject(tt, item.subjectId);
     return `<label class="due-row"><input type="checkbox" data-act="due-toggle" data-id="${esc(item.id)}" ${item.done ? 'checked' : ''} ${readOnly ? 'disabled' : ''}><span><b ${item.done ? 'style="text-decoration:line-through;color:var(--ora-ink-2)"' : ''}>${esc(item.title)}</b><span class="muted" style="display:block;font-size:var(--ora-text-sm)">${esc(t(item.kind === 'test' ? 'due.test' : 'due.hw'))}${sub ? ' · ' + esc(sub.name) : ''}${late ? ' · ' + esc(formatLongDate(item.due, document.documentElement.lang === 'en' ? 'en' : 'hu', tt.timezone)) : ''}</span></span></label>`;
   };
-  return `<section class="card card-pad" aria-labelledby="h-due"><div class="card-head"><h2 class="card-title" id="h-due">${esc(t('due.title'))}</h2>${readOnly ? '' : `<button class="btn btn-secondary btn-sm" type="button" data-act="due-add">${ico('i-plus', 'icon icon-sm')}<span>${esc(t('due.add'))}</span></button>`}</div>${today.length ? today.map((item) => row(item, false)).join('') : `<p class="muted">${esc(t('due.empty'))}</p>`}${overdue.length ? `<h3 class="card-title" style="margin-top:16px;font-size:var(--ora-text-base)">${esc(t('due.overdue'))}</h3>${overdue.map((item) => row(item, true)).join('')}` : ''}</section>`;
+  return `<section class="card card-pad" aria-labelledby="h-due"><div class="card-head"><h2 class="card-title" id="h-due">${esc(t('due.title'))}</h2><div class="row" style="gap:6px">${readOnly ? '' : `<button class="btn btn-secondary btn-sm" type="button" data-act="due-add">${ico('i-plus', 'icon icon-sm')}<span>${esc(t('due.add'))}</span></button>`}<a class="btn btn-ghost btn-sm" href="#/planner/homework">${esc(t('pl.open'))}</a></div></div>${today.length ? today.map((item) => row(item, false)).join('') : `<p class="muted">${esc(t('due.empty'))}</p>`}${overdue.length ? `<h3 class="card-title" style="margin-top:16px;font-size:var(--ora-text-base)">${esc(t('due.overdue'))}</h3>${overdue.map((item) => row(item, true)).join('')}` : ''}</section>`;
 }
 
 function rail(t, tt, state, todayKey) {
@@ -397,7 +398,7 @@ function settingsPage(t, env, tt, shares, todayKey) {
   const shareRows = (shares || []).filter((share) => !share.revoked_at).map((share) => `<div class="hol-item"><span class="ic">${ico('i-link')}</span><div class="grow"><b>${esc(t(share.permission === 'edit' ? 'share.edit' : 'share.view'))}</b><span>${esc(share.created_at.slice(0, 10))}</span></div><button class="btn btn-ghost btn-sm" type="button" data-act="revoke-share" data-id="${esc(share.id)}">${esc(t('share.revoke'))}</button></div>`).join('');
   return `<div class="page-head"><div><div class="eyebrow">${esc(t('nav.settings'))}</div><h1>${esc(t('set.h1'))}</h1><p class="sub">${esc(t('set.sub'))}</p></div></div><div class="stack-lg" style="max-width:800px">
   <section class="card card-pad"><h2 class="card-title" style="margin-bottom:16px">${esc(t('set.general'))}</h2>
-    <div class="setting"><div class="l"><b>${esc(t('set.lang'))}</b><span>${esc(t('set.langd'))}</span></div><div class="seg" role="group" aria-label="${esc(t('a.lang'))}"><button type="button" data-lang-set="hu" aria-pressed="${lang === 'hu' ? 'true' : 'false'}">Magyar</button><button type="button" data-lang-set="en" aria-pressed="${lang === 'en' ? 'true' : 'false'}">English</button></div></div>
+    <div class="setting"><div class="l"><b>${esc(t('set.lang'))}</b><span>${esc(t('set.langd'))}</span></div><div class="seg" role="group" aria-label="${esc(t('a.lang'))}"><button type="button" data-lang-set="en" aria-pressed="${lang === 'en' ? 'true' : 'false'}">English</button><button type="button" data-lang-set="hu" aria-pressed="${lang === 'hu' ? 'true' : 'false'}">Magyar</button></div></div>
     <div class="setting"><div class="l"><b>${esc(t('set.theme'))}</b><span>${esc(t('set.themed'))}</span></div><div class="seg" role="group" aria-label="${esc(t('a.themegroup'))}"><button type="button" data-theme-set="auto" aria-pressed="${theme === 'auto' ? 'true' : 'false'}">${ico('i-monitor', 'icon icon-sm')}<span>${esc(t('set.auto'))}</span></button><button type="button" data-theme-set="light" aria-pressed="${theme === 'light' ? 'true' : 'false'}">${ico('i-sun', 'icon icon-sm')}<span>${esc(t('set.light'))}</span></button><button type="button" data-theme-set="dark" aria-pressed="${theme === 'dark' ? 'true' : 'false'}">${ico('i-moon', 'icon icon-sm')}<span>${esc(t('set.dark'))}</span></button></div></div>
     <div class="setting"><div class="l"><b>${esc(t('set.first'))}</b><span>${esc(t('set.firstd'))}</span></div><div class="seg" role="group" aria-label="${esc(t('a.firstday'))}"><button type="button" data-act="week-start" data-value="mon" aria-pressed="${tt.weekStart !== 'sun' ? 'true' : 'false'}">${esc(t('set.mon'))}</button><button type="button" data-act="week-start" data-value="sun" aria-pressed="${tt.weekStart === 'sun' ? 'true' : 'false'}">${esc(t('set.sun'))}</button></div></div>
     <div class="setting"><div class="l"><b>${esc(t('set.sat'))}</b><span>${esc(t('set.satd'))}</span></div><label class="switch"><span class="sr-only">${esc(t('set.sat'))}</span><input type="checkbox" data-act="saturday" ${tt.showSaturday ? 'checked' : ''}><span></span></label></div>
@@ -432,10 +433,11 @@ export function renderPage(ctx) {
   const shared = ctx.shared ? `<div class="notice banner" role="status">${ico('i-link')}<span><b>${esc(t('share.open'))}.</b> ${esc(t(ctx.shared.permission === 'edit' ? 'share.editable' : 'share.banner'))}</span></div>` : '';
   let body = '';
   if (route.name === 'week') body = weekPage(t, tt, state, ui);
+  else if (route.name === 'planner') body = plannerPage(t, tt, state, ui, readOnly, route.tab);
   else if (route.name === 'edit' && route.step === 'slots') body = readOnly ? `<div class="notice">${esc(t('share.readonly'))}</div>` : slotsPage(t, tt, ui, state);
   else if (route.name === 'edit') body = readOnly ? `<div class="notice">${esc(t('share.readonly'))}</div>` : bellsPage(t, tt);
   else if (route.name === 'settings') body = settingsPage(t, env, tt, shares, state.dateKey);
-  else body = todayPage(t, tt, state, ui, readOnly);
+  else body = specialNotice(t, tt, state.dateKey) + todayPage(t, tt, state, ui, readOnly);
   return shared + flash + body;
 }
 

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="hu">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -20,7 +20,7 @@
     var settings = doc && doc.settings ? doc.settings : null;
     if (theme !== 'dark' && theme !== 'light' && theme !== 'auto') theme = settings ? settings.theme : 'auto';
     if (theme === 'dark' || theme === 'light') document.documentElement.setAttribute('data-theme', theme);
-    if (lang !== 'hu' && lang !== 'en') lang = settings ? settings.lang : 'hu';
+    if (lang !== 'hu' && lang !== 'en') lang = settings && settings.langPicked === true && settings.lang === 'hu' ? 'hu' : 'en';
     if (lang === 'en' || lang === 'hu') document.documentElement.lang = lang;
   } catch (e) {}
 })();
@@ -30,21 +30,22 @@
 <link rel="stylesheet" href="app.css">
 </head>
 <body>
-<a class="skip" href="#main" data-i18n="a.skip">Ugrás a tartalomra</a>
+<a class="skip" href="#main" data-i18n="a.skip">Skip to content</a>
 <div class="app">
-<aside class="sidebar" aria-label="Fő navigáció" data-i18n-aria="a.mainnav">
+<aside class="sidebar" aria-label="Main navigation" data-i18n-aria="a.mainnav">
   <a class="logo" href="./" aria-label="OraNow"><span class="logo-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span><span>Ora<em>Now</em></span></a>
   <nav class="nav">
-    <a href="#/today" data-route="today"><svg class="icon" aria-hidden="true"><use href="icons.svg#i-clock"/></svg><span data-i18n="nav.today">Ma</span></a>
-    <a href="#/week" data-route="week"><svg class="icon" aria-hidden="true"><use href="icons.svg#i-grid"/></svg><span data-i18n="nav.week">Hét</span></a>
-    <a href="#/edit/bells" data-route="edit"><svg class="icon" aria-hidden="true"><use href="icons.svg#i-pencil"/></svg><span data-i18n="nav.edit">Szerkesztés</span></a>
+    <a href="#/today" data-route="today"><svg class="icon" aria-hidden="true"><use href="icons.svg#i-clock"/></svg><span data-i18n="nav.today">Today</span></a>
+    <a href="#/week" data-route="week"><svg class="icon" aria-hidden="true"><use href="icons.svg#i-grid"/></svg><span data-i18n="nav.week">Week</span></a>
+    <a href="#/planner/homework" data-route="planner"><svg class="icon" aria-hidden="true"><use href="icons.svg#i-book"/></svg><span data-i18n="nav.planner">Planner</span></a>
+    <a href="#/edit/bells" data-route="edit"><svg class="icon" aria-hidden="true"><use href="icons.svg#i-pencil"/></svg><span data-i18n="nav.edit">Edit</span></a>
   </nav>
   <div id="side-next"></div>
   <div class="side-foot">
-    <nav class="nav"><a href="#/settings" data-route="settings"><svg class="icon" aria-hidden="true"><use href="icons.svg#i-sliders"/></svg><span data-i18n="nav.settings">Beállítások</span></a></nav>
+    <nav class="nav"><a href="#/settings" data-route="settings"><svg class="icon" aria-hidden="true"><use href="icons.svg#i-sliders"/></svg><span data-i18n="nav.settings">Settings</span></a></nav>
     <div class="row" style="justify-content:space-between;flex-wrap:nowrap">
-      <div class="seg lang" role="group" aria-label="Nyelv" data-i18n-aria="a.lang"><button type="button" data-lang-set="hu" aria-pressed="true">HU</button><button type="button" data-lang-set="en" aria-pressed="false">EN</button></div>
-      <button class="btn btn-ghost icon-btn" type="button" data-theme-toggle aria-label="Téma váltása" data-i18n-aria="a.theme"><svg class="icon" aria-hidden="true"><use href="icons.svg#i-moon"/></svg></button>
+      <div class="seg lang" role="group" aria-label="Language" data-i18n-aria="a.lang"><button type="button" data-lang-set="en" aria-pressed="true">EN</button><button type="button" data-lang-set="hu" aria-pressed="false">HU</button></div>
+      <button class="btn btn-ghost icon-btn" type="button" data-theme-toggle aria-label="Switch theme" data-i18n-aria="a.theme"><svg class="icon" aria-hidden="true"><use href="icons.svg#i-moon"/></svg></button>
     </div>
   </div>
 </aside>
@@ -52,17 +53,18 @@
 <header class="topbar">
   <a class="logo" href="./" aria-label="OraNow"><span class="logo-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span><span>Ora<em>Now</em></span></a>
   <span class="sp"></span>
-  <div class="seg lang" role="group" aria-label="Nyelv" data-i18n-aria="a.lang"><button type="button" data-lang-set="hu" aria-pressed="true">HU</button><button type="button" data-lang-set="en" aria-pressed="false">EN</button></div>
-  <button class="btn btn-ghost icon-btn" type="button" data-theme-toggle aria-label="Téma váltása" data-i18n-aria="a.theme"><svg class="icon" aria-hidden="true"><use href="icons.svg#i-moon"/></svg></button>
-  <a class="btn btn-ghost icon-btn" href="#/settings" aria-label="Beállítások" data-i18n-aria="nav.settings.aria"><svg class="icon" aria-hidden="true"><use href="icons.svg#i-sliders"/></svg></a>
+  <div class="seg lang" role="group" aria-label="Language" data-i18n-aria="a.lang"><button type="button" data-lang-set="en" aria-pressed="true">EN</button><button type="button" data-lang-set="hu" aria-pressed="false">HU</button></div>
+  <button class="btn btn-ghost icon-btn" type="button" data-theme-toggle aria-label="Switch theme" data-i18n-aria="a.theme"><svg class="icon" aria-hidden="true"><use href="icons.svg#i-moon"/></svg></button>
+  <a class="btn btn-ghost icon-btn" href="#/settings" aria-label="Settings" data-i18n-aria="nav.settings.aria"><svg class="icon" aria-hidden="true"><use href="icons.svg#i-sliders"/></svg></a>
 </header>
 <main class="main" id="main"></main>
 </div>
 </div>
-<nav class="bottombar" aria-label="Fő navigáció" data-i18n-aria="a.mainnav">
-  <a href="#/today" data-route="today"><svg class="icon" aria-hidden="true"><use href="icons.svg#i-clock"/></svg><span data-i18n="nav.today">Ma</span></a>
-  <a href="#/week" data-route="week"><svg class="icon" aria-hidden="true"><use href="icons.svg#i-grid"/></svg><span data-i18n="nav.week">Hét</span></a>
-  <a href="#/edit/bells" data-route="edit"><svg class="icon" aria-hidden="true"><use href="icons.svg#i-pencil"/></svg><span data-i18n="nav.edit">Szerkesztés</span></a>
+<nav class="bottombar" aria-label="Main navigation" data-i18n-aria="a.mainnav">
+  <a href="#/today" data-route="today"><svg class="icon" aria-hidden="true"><use href="icons.svg#i-clock"/></svg><span data-i18n="nav.today">Today</span></a>
+  <a href="#/week" data-route="week"><svg class="icon" aria-hidden="true"><use href="icons.svg#i-grid"/></svg><span data-i18n="nav.week">Week</span></a>
+    <a href="#/planner/homework" data-route="planner"><svg class="icon" aria-hidden="true"><use href="icons.svg#i-book"/></svg><span data-i18n="nav.planner">Planner</span></a>
+  <a href="#/edit/bells" data-route="edit"><svg class="icon" aria-hidden="true"><use href="icons.svg#i-pencil"/></svg><span data-i18n="nav.edit">Edit</span></a>
 </nav>
 <div id="status" class="sr-only" role="status"></div>
 <dialog class="modal" id="modal" aria-labelledby="modal-title"></dialog>
