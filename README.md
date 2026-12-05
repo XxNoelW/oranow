@@ -50,8 +50,24 @@ Nincs jegy, chat, és nincs e-KRÉTA-kapcsolat. A megosztási kód titok, csak a
 
 ## English
 
-OraNow is a mobile-first school timetable for Hungarian students. It answers what is on now, what is next, and which room. Hungarian is the default, with an English toggle. It works fully offline in `localStorage` with no account.
+OraNow is a mobile-first school timetable. It answers what is on now, what is next, and which room. **English is the default language**; Hungarian can be picked with the EN/HU switch, and the choice is remembered. Older saved data that was Hungarian only by default switches to English once. It works fully offline in `localStorage` with no account.
 
-The Hungarian bell schedule is a typical template, not official data, and every time is editable. Phase 2 adds A/B weeks and a second timetable. Phase 3 adds homework and tests due today. Phase 4 is an optional Cloudflare Worker and D1 sync (email and password, PBKDF2, session tokens, last-write-wins, view or edit share codes) that the owner deploys from `worker/`. Phase 5 adds an `.ics` download, opt-in browser reminders while the page or service worker is available, and one-date exceptions.
+### Planner (`#/planner`)
 
-Static files are served from the root of `main` on GitHub Pages. Asset URLs are relative, so the `/oranow/` subpath works. Run `node --test` for the timetable logic and `npm test` inside `worker/` for the API.
+- **Homework:** what the teacher asked for and the day you have to hand it in. You can tick it off, edit it, or delete it. Late homework is shown first, and handed-in homework folds away.
+- **Tests & special days:** a test calendar (tap a day to add a test that day) with a list of coming tests. Below it is a special-days calendar for school trips, school events, days without school and anything else, each with its own colour, plus a list of what's coming. Special days can span several days.
+- The Today page shows a notice when today or tomorrow is a special day, and links to the planner from its homework card.
+
+Homework and tests are stored as `dueItems` (`kind: "homework" | "test"`). Special days are `specialDays` (`{ id, title, from, to, kind: "trip" | "event" | "noschool" | "other", note }`) on each timetable. Both are checked on import, synced, and included in the JSON export.
+
+### More
+
+The Hungarian bell schedule is a typical template, not official data, and every time is editable. The app also has:
+
+- A/B weeks and a second timetable.
+- An optional sync service on a Cloudflare Worker and D1 database. It uses email and password (hashed with PBKDF2), session tokens, last-write-wins, and view or edit share codes. The owner deploys it from `worker/`.
+- An `.ics` calendar download.
+- Opt-in browser reminders while the page or service worker is available.
+- One-date exceptions.
+
+Static files are served from the root of `main` on GitHub Pages. Asset URLs are relative, so the `/oranow/` subpath works. Run `node --test` for the timetable and planner logic and `npm test` inside `worker/` for the API.

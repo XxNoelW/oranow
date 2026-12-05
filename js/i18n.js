@@ -1,12 +1,12 @@
-const STRINGS = () => window.ORANOW_STRINGS || { hu: {}, en: {} };
-let lang = 'hu';
+const STRINGS = () => window.ORANOW_STRINGS || { en: {}, hu: {} };
+let lang = 'en';
 
 export function getLang() {
   return lang;
 }
 
 export function setLang(next) {
-  lang = next === 'en' ? 'en' : 'hu';
+  lang = next === 'hu' ? 'hu' : 'en';
   document.documentElement.lang = lang;
   document.querySelectorAll('[data-lang-set]').forEach((button) => {
     button.setAttribute('aria-pressed', button.getAttribute('data-lang-set') === lang ? 'true' : 'false');
@@ -15,9 +15,9 @@ export function setLang(next) {
 
 export function t(key, ...args) {
   const pack = STRINGS();
-  const table = pack[lang] || pack.hu || {};
+  const table = pack[lang] || pack.en || {};
   let value = table[key];
-  if (value == null && pack.hu) value = pack.hu[key];
+  if (value == null && pack.en) value = pack.en[key];
   if (value == null) return key;
   args.forEach((arg, index) => {
     value = value.split('{' + index + '}').join(arg == null ? '' : String(arg));
@@ -28,7 +28,7 @@ export function t(key, ...args) {
 export function applyStatic(root) {
   const scope = root || document;
   const pack = STRINGS();
-  const table = pack[lang] || pack.hu || {};
+  const table = pack[lang] || pack.en || {};
   scope.querySelectorAll('[data-i18n]').forEach((el) => {
     let value = table[el.getAttribute('data-i18n')];
     if (value == null) return;

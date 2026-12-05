@@ -27,6 +27,7 @@ const LIMITS = {
   holidays: 40,
   overrides: 200,
   due: 200,
+  special: 100,
   bytes: 500000
 };
 
@@ -78,7 +79,8 @@ export function blankTimetable(id, name) {
     lessons: [],
     holidays: [],
     overrides: [],
-    dueItems: []
+    dueItems: [],
+    specialDays: []
   };
 }
 
@@ -89,7 +91,8 @@ export function createDefault(settings) {
     activeId: 'main',
     timetables: [blankTimetable('main', '')],
     settings: {
-      lang: settings && settings.lang === 'en' ? 'en' : 'hu',
+      lang: settings && settings.lang === 'hu' ? 'hu' : 'en',
+      langPicked: !!(settings && settings.langPicked === true),
       theme: settings && (settings.theme === 'light' || settings.theme === 'dark') ? settings.theme : 'auto',
       notify: false,
       notifyLead: 5,
@@ -331,6 +334,41 @@ export function removeDue(doc, id) {
   doc.dueItems = doc.dueItems.filter((d) => d.id !== id);
 }
 
+export const SPECIAL_KINDS = ['trip', 'event', 'noschool', 'other'];
+
+export function upsertSpecial(doc, input) {
+  if (!isDateKey(input.from)) return { ok: false, code: 'date' };
+  const to = isDateKey(input.to) ? input.to : input.from;
+  if (to < input.from) return { ok: false, code: 'range' };
+  const title = clip(input.title, LIMITS.subject);
+  if (!title) return { ok: false, code: 'title' };
+  if (!Array.isArray(doc.specialDays)) doc.specialDays = [];
+  const row = {
+    id: input.id || uid('s'),
+    title,
+    from: input.from,
+    to,
+    kind: SPECIAL_KINDS.includes(input.kind) ? input.kind : 'other',
+    note: clip(input.note, LIMITS.note)
+  };
+  const idx = doc.specialDays.findIndex((d) => d.id === row.id);
+  if (idx >= 0) doc.specialDays[idx] = row;
+  else {
+    if (doc.specialDays.length >= LIMITS.special) return { ok: false, code: 'too-many' };
+    doc.specialDays.push(row);
+  }
+  return { ok: true, item: row };
+}
+
+export function removeSpecial(doc, id) {
+  doc.specialDays = (doc.specialDays || []).filter((d) => d.id !== id);
+}
+
+/** Special days that cover a date. */
+export function specialOn(doc, dateKey) {
+  return (doc.specialDays || []).filter((d) => d.from <= dateKey && dateKey <= d.to);
+}
+
 export function upsertOverride(doc, input) {
   if (!isDateKey(input.date)) return { ok: false, code: 'date' };
   if (!doc.bells.some((b) => b.period === input.period)) return { ok: false, code: 'no-period' };
@@ -530,6 +568,8 @@ export function validateImport(data) {
   if (!overrides) return { ok: false, errors };
   const dueItems = parseDue(data.dueItems || [], fail);
   if (!dueItems) return { ok: false, errors };
+  const specialDays = parseSpecial(data.specialDays || [], fail);
+  if (!specialDays) return { ok: false, errors };
 
   const timetable = {
     id: clip(data.id, LIMITS.id) || 'main',
@@ -544,7 +584,8 @@ export function validateImport(data) {
     lessons,
     holidays,
     overrides,
-    dueItems
+    dueItems,
+    specialDays
   };
   for (const l of timetable.lessons) {
     if (l.span === 2 && nextPeriod(timetable, l.period) == null) l.span = 1;
@@ -564,8 +605,11 @@ function cleanSettings(settings, fail) {
   if (settings.lang != null && settings.lang !== 'hu' && settings.lang !== 'en') { fail('settings'); return null; }
   if (settings.theme != null && settings.theme !== 'auto' && settings.theme !== 'light' && settings.theme !== 'dark') { fail('settings'); return null; }
   const lead = Number(settings.notifyLead);
+  // The app became English-first. Hungarian stays only for people who picked it themselves.
+  const picked = settings.langPicked === true;
   return {
-    lang: settings.lang === 'en' ? 'en' : 'hu',
+    lang: picked && settings.lang === 'hu' ? 'hu' : 'en',
+    langPicked: picked,
     theme: settings.theme === 'light' || settings.theme === 'dark' ? settings.theme : 'auto',
     notify: settings.notify === true,
     notifyLead: lead === 0 || lead === 10 || lead === 15 ? lead : 5,
@@ -592,6 +636,24 @@ function parseOverrides(list, bells, fail) {
       teacher: clip(o.teacher, LIMITS.teacher),
       note: clip(o.note, LIMITS.note)
     });
+  }
+  return out;
+}
+
+function parseSpecial(list, fail) {
+  if (!Array.isArray(list) || list.length > LIMITS.special) { fail('special'); return null; }
+  const out = [];
+  const seen = new Set();
+  for (const d of list) {
+    if (!d || typeof d !== 'object' || !isDateKey(d.from)) { fail('special'); return null; }
+    const to = isDateKey(d.to) ? d.to : d.from;
+    if (to < d.from) { fail('special'); return null; }
+    const title = clip(d.title, LIMITS.subject);
+    if (!title) { fail('special'); return null; }
+    const id = clip(d.id, LIMITS.id) || uid('s');
+    if (seen.has(id)) { fail('special'); return null; }
+    seen.add(id);
+    out.push({ id, title, from: d.from, to, kind: SPECIAL_KINDS.includes(d.kind) ? d.kind : 'other', note: clip(d.note, LIMITS.note) });
   }
   return out;
 }
@@ -638,7 +700,8 @@ function validateEnvelope(data, fail) {
       holidays: raw.holidays,
       overrides: raw.overrides,
       dueItems: raw.dueItems,
-      settings: data.settings || { lang: 'hu', theme: 'auto' }
+      specialDays: raw.specialDays,
+      settings: data.settings || { lang: 'en', theme: 'auto' }
     });
     if (!one.ok) return one;
     const tt = one.doc.timetables[0];

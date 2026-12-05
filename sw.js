@@ -1,5 +1,5 @@
 /* Offline shell. Paths are relative to this file so GitHub Pages /oranow/ works. */
-const CACHE = 'oranow-app-2';
+const CACHE = 'oranow-app-3';
 const FILES = [
   './',
   './index.html',
@@ -21,6 +21,7 @@ const FILES = [
   './js/sync.js',
   './js/notify.js',
   './js/views.js',
+  './js/planner.js',
   './js/app.js',
   './js/landing.js',
   './fonts/outfit-var.woff2',
