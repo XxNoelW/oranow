@@ -1,0 +1,16 @@
+name = "oranow"
+main = "src/index.js"
+compatibility_date = "2026-12-05"
+compatibility_flags = ["nodejs_compat"]
+
+[observability]
+enabled = true
+
+[observability.traces]
+enabled = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "oranow"
+database_id = "00000000-0000-0000-0000-000000000001"
+migrations_dir = "migrations"

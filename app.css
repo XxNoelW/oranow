@@ -1,0 +1,15 @@
+button.cell{appearance:none;font:inherit;color:inherit;text-align:left;width:100%;cursor:pointer}
+.wk .cell.sel{box-shadow:0 0 0 2px var(--ora-accent)}
+.wk.days-7{grid-template-columns:40px repeat(7,minmax(0,1fr));min-width:720px}
+.mini-week.days-6{grid-template-columns:repeat(6,1fr)}
+.wk-scroll{overflow-x:auto}
+.due-row{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--ora-border)}
+.due-row:first-of-type{border-top:0}
+.due-row input{width:22px;height:22px;margin-top:2px;accent-color:var(--ora-accent)}
+.banner{margin-bottom:16px}
+.h.off{opacity:.72}
+.cell.off{opacity:.6}
+@media(min-width:800px){
+  .wk.days-7{grid-template-columns:96px repeat(7,minmax(0,1fr))}
+}
+.account-note{font-size:var(--ora-text-sm);color:var(--ora-ink-2)}
