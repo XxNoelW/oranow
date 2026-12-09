@@ -6,7 +6,7 @@ import { applyTheme, isDark, watchSystem } from './theme.js';
 import { current, replace, save } from './store.js';
 import { accountBox, renderPage, sideNext, slotFields } from './views.js';
 import { SYNC_URL } from './config.js';
-import { createShare, getToken, listShares, login, logout, openShare, revokeShare, saveShare, setToken, signup, syncDocument } from './sync.js';
+import { createShare, eduwFinish, eduwStart, getToken, listShares, logout, openShare, revokeShare, saveShare, setToken, syncDocument } from './sync.js';
 import { enableNotifications, maybeNotify } from './notify.js';
 
 const ui = {
@@ -411,8 +411,7 @@ function onClick(event) {
   if (act === 'import') { document.getElementById('import-file').click(); return; }
   if (act === 'delete-all') { openDeleteModal(); return; }
   if (act === 'confirm-delete') { confirmDelete(); return; }
-  if (act === 'login') { doLogin(false); return; }
-  if (act === 'signup') { doLogin(true); return; }
+  if (act === 'eduw') { button.disabled = true; eduwStart().catch(() => { button.disabled = false; flash(t('sync.eduwFailed'), 'err'); draw(); }); return; }
   if (act === 'logout') { logout(); setToken(''); ui.user = null; current().settings.sync = false; save(); draw(); return; }
   if (act === 'sync-now') { runSync(true).then(draw); return; }
   if (act === 'share-perm') { ui.sharePerm = button.getAttribute('data-value'); draw(); return; }
@@ -654,14 +653,12 @@ function confirmDelete() {
   else draw();
 }
 
-async function doLogin(isSignup) {
-  const modal = document;
-  const email = (modal.querySelector('[data-field="acc-email"]') || {}).value || '';
-  const password = (modal.querySelector('[data-field="acc-pass"]') || {}).value || '';
-  const name = (modal.querySelector('[data-field="acc-name"]') || {}).value || '';
-  const result = isSignup ? await signup(email, password, name) : await login(email, password);
+// Back from EDUW Account with a sign-in code: start the OraNow session and turn sync on.
+async function finishEduw() {
+  const result = await eduwFinish();
+  if (!result) return;
   if (!result.ok) {
-    flash(result.data && result.data.error === 'taken' ? t('sync.taken') : (result.status === 0 ? t('sync.offline') : t('sync.auth')), 'err');
+    flash(result.status === 0 ? t('sync.offline') : (result.data && result.data.error === 'eduw-unverified' ? t('sync.eduwUnverified') : t('sync.eduwFailed')), 'err');
     draw();
     return;
   }
@@ -784,6 +781,7 @@ document.addEventListener('keydown', (event) => {
 });
 
 bootQuery();
+finishEduw();
 watchSystem(() => envNow().settings.theme, () => applyTheme(envNow().settings.theme));
 registerWorker();
 followHash();

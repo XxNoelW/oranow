@@ -14,3 +14,10 @@ binding = "DB"
 database_name = "oranow"
 database_id = "865bde0d-9f8b-4960-b9d5-63f85109f6f8"
 migrations_dir = "migrations"
+
+# EDUW Account lives in the "payhub" worker: OraNow asks it privately to turn a
+# sign-in code into a person, and reports visits for the PayHub Accounts tab.
+[[services]]
+binding = "ACCOUNTS"
+service = "payhub"
+entrypoint = "Accounts"

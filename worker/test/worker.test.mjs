@@ -8,6 +8,7 @@ import { verifyPassword, hashPassword } from '../src/crypto.js';
 function createDb() {
   const db = new DatabaseSync(':memory:');
   db.exec(readFileSync(new URL('../migrations/0001_init.sql', import.meta.url), 'utf8'));
+  db.exec(readFileSync(new URL('../migrations/0002_eduw_account.sql', import.meta.url), 'utf8'));
   return {
     prepare(query) {
       const statement = db.prepare(query);
@@ -55,7 +56,7 @@ describe('worker', () => {
   });
 
   it('signs up, syncs last-write-wins, and shares view or edit', async () => {
-    const env = { DB: createDb() };
+    const env = { DB: createDb(), TEST_PASSWORD_AUTH: 'on' };
     const created = await json(await call(env, 'POST', '/api/signup', {
       email: 'diak@example.com',
       password: 'jelszo123',
@@ -121,5 +122,46 @@ describe('worker', () => {
     }), env);
     assert.equal(options.status, 204);
     assert.equal(options.headers.get('access-control-allow-origin'), 'https://xxnoelw.github.io');
+  });
+});
+
+describe('EDUW Account login', () => {
+  const good = { code: 'c'.repeat(43), code_verifier: 'v'.repeat(43), redirect_uri: 'https://xxnoelw.github.io/oranow/' };
+  function eduwEnv(reply) {
+    const calls = [], seen = [];
+    const ACCOUNTS = { exchange: async (b) => { calls.push(b); return reply; }, seen: async (id, site) => { seen.push([id, site]); } };
+    return { env: { DB: createDb(), ACCOUNTS }, calls, seen };
+  }
+  const acct = (id, email, verified = true) => ({ account: { id, email, email_verified: verified, name: 'Diák Dóra' } });
+
+  it('creates the OraNow account on first EDUW login, reuses it after, and counts visits', async () => {
+    const { env, calls, seen } = eduwEnv(acct('E1', 'Dora@Example.com'));
+    const first = await json(await call(env, 'POST', '/api/eduw-login', good));
+    assert.equal(first.status, 200);
+    assert.equal(first.body.user.email, 'dora@example.com');
+    assert.equal(first.body.user.name, 'Diák Dóra');
+    assert.deepEqual(calls[0], { client_id: 'oranow', ...good });
+    const second = await json(await call(env, 'POST', '/api/eduw-login', good));
+    assert.equal(second.body.user.id, first.body.user.id);
+    const me = await json(await call(env, 'GET', '/api/me', undefined, first.body.token));
+    assert.equal(me.status, 200);
+    assert.deepEqual(seen, [['E1', 'oranow']]);
+  });
+
+  it('turns off password sign-up and log-in in production', async () => {
+    const { env } = eduwEnv(acct('E2', 'a@example.com'));
+    for (const path of ['/api/signup', '/api/login']) {
+      const r = await json(await call(env, 'POST', path, { email: 'a@example.com', password: 'password123', name: 'A' }));
+      assert.equal(r.status, 410);
+      assert.equal(r.body.error, 'use-eduw');
+    }
+  });
+
+  it('refuses unverified email, bad codes and foreign redirects', async () => {
+    assert.equal((await call(eduwEnv(acct('E3', 'u@example.com', false)).env, 'POST', '/api/eduw-login', good)).status, 403);
+    assert.equal((await call(eduwEnv({ error: 'invalid_grant' }).env, 'POST', '/api/eduw-login', good)).status, 401);
+    const f = eduwEnv(acct('E4', 'f@example.com'));
+    assert.equal((await call(f.env, 'POST', '/api/eduw-login', { ...good, redirect_uri: 'https://evil.example/oranow/' })).status, 400);
+    assert.equal(f.calls.length, 0);
   });
 });

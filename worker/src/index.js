@@ -93,31 +93,82 @@ async function saveDocument(env, userId, body, updatedAt) {
   ).bind(userId, body, updatedAt).run();
 }
 
-export async function handle(request, env) {
+export async function handle(request, env, ctx) {
   const url = new URL(request.url);
   if (request.method === 'OPTIONS') {
     return new Response(null, { status: 204, headers: corsHeaders(request) });
   }
   try {
-    return await route(request, env, url);
+    return await route(request, env, url, ctx);
   } catch (error) {
     console.log(JSON.stringify({ level: 'error', event: 'unhandled', path: url.pathname, message: String(error && error.message || error) }));
     return json({ error: 'server' }, 500, request);
   }
 }
 
-async function route(request, env, url) {
+async function route(request, env, url, ctx) {
   const path = url.pathname;
+  // Sign-up and password log-in are off in production: OraNow uses EDUW Account
+  // (one account for every EDUW site). The test suite still uses them.
+  if ((path === '/api/signup' || path === '/api/login') && env.TEST_PASSWORD_AUTH !== 'on') return json({ error: 'use-eduw' }, 410, request);
+  if (request.method === 'POST' && path === '/api/eduw-login') return eduwLogin(request, env);
   if (request.method === 'POST' && path === '/api/signup') return signup(request, env);
   if (request.method === 'POST' && path === '/api/login') return login(request, env);
   if (request.method === 'POST' && path === '/api/logout') return logout(request, env);
-  if (request.method === 'GET' && path === '/api/me') return me(request, env);
+  if (request.method === 'GET' && path === '/api/me') return me(request, env, ctx);
   if (path === '/api/sync') return sync(request, env);
   if (request.method === 'POST' && path === '/api/shares') return createShare(request, env);
   if (request.method === 'GET' && path === '/api/shares') return listShares(request, env);
   if (request.method === 'DELETE' && path.startsWith('/api/shares/')) return revokeShare(request, env, path.slice('/api/shares/'.length));
   if (path.startsWith('/api/share/')) return openShare(request, env, decodeURIComponent(path.slice('/api/share/'.length)));
   return json({ error: 'not-found' }, 404, request);
+}
+
+// The only addresses EDUW may send people back to for OraNow.
+const EDUW_REDIRECTS = ['https://xxnoelw.github.io/oranow/'];
+const LOCAL_REDIRECT = /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?\//;
+
+// "Continue with EDUW": swap the one-time code (with the PKCE verifier) for the
+// person, then start a normal OraNow session.
+async function eduwLogin(request, env) {
+  const body = await readJson(request);
+  if (body.error) return json({ error: body.error }, 400, request);
+  const { code, code_verifier: verifier, redirect_uri: redirectUri } = body.value || {};
+  if (typeof code !== 'string' || !/^[A-Za-z0-9_-]{20,200}$/.test(code)) return json({ error: 'eduw' }, 400, request);
+  if (typeof verifier !== 'string' || !/^[A-Za-z0-9_-]{43,128}$/.test(verifier)) return json({ error: 'eduw' }, 400, request);
+  if (typeof redirectUri !== 'string' || !(EDUW_REDIRECTS.some((r) => redirectUri.startsWith(r)) || LOCAL_REDIRECT.test(redirectUri))) return json({ error: 'eduw' }, 400, request);
+  if (!env.ACCOUNTS) return json({ error: 'eduw' }, 503, request);
+  const data = await env.ACCOUNTS.exchange({ client_id: 'oranow', code, code_verifier: verifier, redirect_uri: redirectUri });
+  const account = data && data.account;
+  if (!account || typeof account.id !== 'string') return json({ error: 'eduw' }, 401, request);
+  const email = String(account.email || '').trim().toLowerCase();
+  if (!validEmail(email)) return json({ error: 'eduw' }, 401, request);
+  if (!account.email_verified) return json({ error: 'eduw-unverified' }, 403, request);
+
+  let user = await env.DB.prepare('SELECT id, email, name FROM users WHERE eduw_id = ?').bind(account.id).first();
+  if (!user) {
+    const existing = await env.DB.prepare('SELECT id, email, name, eduw_id FROM users WHERE email = ?').bind(email).first();
+    if (existing) {
+      // Same verified email already has an OraNow account: link it, keep its timetable.
+      if (existing.eduw_id && existing.eduw_id !== account.id) return json({ error: 'eduw' }, 409, request);
+      await env.DB.prepare('UPDATE users SET eduw_id = ? WHERE id = ? AND eduw_id IS NULL').bind(account.id, existing.id).run();
+      user = { id: existing.id, email: existing.email, name: existing.name };
+    } else {
+      const id = crypto.randomUUID();
+      const name = String(account.name || '').trim().slice(0, 80) || email;
+      try {
+        await env.DB.prepare("INSERT INTO users (id, email, name, password_hash, password_salt, created_at, eduw_id) VALUES (?, ?, ?, '', '', ?, ?)")
+          .bind(id, email, name, new Date().toISOString(), account.id).run();
+      } catch (e) {
+        if (/UNIQUE/i.test(String(e && e.message))) return json({ error: 'eduw' }, 409, request);
+        throw e;
+      }
+      user = { id, email, name };
+    }
+  }
+  const token = await createSession(env, user.id);
+  log('eduw-login', { user: user.id });
+  return json({ token, user }, 200, request);
 }
 
 async function signup(request, env) {
@@ -162,9 +213,15 @@ async function logout(request, env) {
   return json({ ok: true }, 200, request);
 }
 
-async function me(request, env) {
+async function me(request, env, ctx) {
   const user = await userFrom(request, env);
   if (!user) return json({ error: 'auth' }, 401, request);
+  // Counts as a visit on the PayHub Accounts tab (same visit within 30 minutes).
+  const link = await env.DB.prepare('SELECT eduw_id FROM users WHERE id = ?').bind(user.id).first();
+  if (link && link.eduw_id && env.ACCOUNTS) {
+    const p = env.ACCOUNTS.seen(link.eduw_id, 'oranow').catch(() => {});
+    if (ctx && ctx.waitUntil) ctx.waitUntil(p); else await p;
+  }
   return json({ user }, 200, request);
 }
 
@@ -251,7 +308,7 @@ async function openShare(request, env, code) {
 }
 
 export default {
-  async fetch(request, env) {
-    return handle(request, env);
+  async fetch(request, env, ctx) {
+    return handle(request, env, ctx);
   }
 };

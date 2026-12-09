@@ -445,7 +445,7 @@ export function accountBox(t, user) {
   if (user) {
     return `<p><b>${esc(user.email)}</b></p><button class="btn btn-ghost" type="button" data-act="logout">${esc(t('sync.logout'))}</button>`;
   }
-  return `<div class="stack"><div class="form-grid cols-2"><div class="field"><label for="acc-email">${esc(t('sync.email'))}</label><input class="input" id="acc-email" type="email" autocomplete="username" data-field="acc-email"></div><div class="field"><label for="acc-name">${esc(t('sync.name'))}</label><input class="input" id="acc-name" autocomplete="name" data-field="acc-name"></div></div><div class="field"><label for="acc-pass">${esc(t('sync.password'))}</label><input class="input" id="acc-pass" type="password" autocomplete="current-password" data-field="acc-pass"></div><div class="row"><button class="btn btn-primary" type="button" data-act="login">${esc(t('sync.login'))}</button><button class="btn btn-secondary" type="button" data-act="signup">${esc(t('sync.signup'))}</button></div></div>`;
+  return `<div class="stack"><button class="btn btn-primary" type="button" data-act="eduw">${esc(t('sync.eduw'))}</button><p class="muted">${esc(t('sync.eduwHint'))}</p></div>`;
 }
 
 export function sideNext(t, state) {
