@@ -1879,6 +1879,22 @@
   "en": "Wrong email or password.",
   "hu": "Hibás e-mail vagy jelszó."
  },
+ "sync.eduw": {
+  "en": "Continue with EDUW account",
+  "hu": "Belépés EDUW-fiókkal"
+ },
+ "sync.eduwFailed": {
+  "en": "Signing in with EDUW didn't work. Please try again.",
+  "hu": "Az EDUW-belépés nem sikerült. Próbáld újra."
+ },
+ "sync.eduwHint": {
+  "en": "One account for every EDUW site. New here? You can create one on the next page.",
+  "hu": "Egy fiók az összes EDUW-oldalhoz. Még nincs? A következő oldalon létrehozhatod."
+ },
+ "sync.eduwUnverified": {
+  "en": "Please confirm your email in your EDUW account first.",
+  "hu": "Előbb erősítsd meg az e-mail-címed az EDUW-fiókodban."
+ },
  "sync.email": {
   "en": "Email",
   "hu": "E-mail"
