@@ -1,4 +1,5 @@
 import { hashPassword, randomCode, randomToken, sha256Hex, verifyPassword } from './crypto.js';
+import { forgetUser } from './account-delete.js';
 
 const ALLOWED_ORIGIN = 'https://xxnoelw.github.io';
 const MAX_BODY = 600000;
@@ -150,10 +151,17 @@ async function eduwLogin(request, env) {
     const existing = await env.DB.prepare('SELECT id, email, name, eduw_id FROM users WHERE email = ?').bind(email).first();
     if (existing) {
       // Same verified email already has an OraNow account: link it, keep its timetable.
-      if (existing.eduw_id && existing.eduw_id !== account.id) return json({ error: 'eduw' }, 409, request);
-      await env.DB.prepare('UPDATE users SET eduw_id = ? WHERE id = ? AND eduw_id IS NULL').bind(account.id, existing.id).run();
-      user = { id: existing.id, email: existing.email, name: existing.name };
-    } else {
+      // Linked to another EDUW Account: never hand it over while that account exists.
+      // If it was deleted, its leftovers are cleared and this person starts fresh.
+      if (existing.eduw_id && existing.eduw_id !== account.id) {
+        if (await env.ACCOUNTS.exists(existing.eduw_id)) return json({ error: 'eduw' }, 409, request);
+        await forgetUser(env, existing.id);
+      } else {
+        await env.DB.prepare('UPDATE users SET eduw_id = ? WHERE id = ? AND eduw_id IS NULL').bind(account.id, existing.id).run();
+        user = { id: existing.id, email: existing.email, name: existing.name };
+      }
+    }
+    if (!user) {
       const id = crypto.randomUUID();
       const name = String(account.name || '').trim().slice(0, 80) || email;
       try {

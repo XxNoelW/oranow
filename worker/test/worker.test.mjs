@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
 import { describe, it } from 'node:test';
 import { handle } from '../src/index.js';
+import { deleteByEduwId } from '../src/account-delete.js';
 import { verifyPassword, hashPassword } from '../src/crypto.js';
 
 function createDb() {
@@ -10,6 +11,10 @@ function createDb() {
   db.exec(readFileSync(new URL('../migrations/0001_init.sql', import.meta.url), 'utf8'));
   db.exec(readFileSync(new URL('../migrations/0002_eduw_account.sql', import.meta.url), 'utf8'));
   return {
+    async batch(list) {
+      for (const s of list) await s.run();
+      return [];
+    },
     prepare(query) {
       const statement = db.prepare(query);
       const bound = {
@@ -127,10 +132,11 @@ describe('worker', () => {
 
 describe('EDUW Account login', () => {
   const good = { code: 'c'.repeat(43), code_verifier: 'v'.repeat(43), redirect_uri: 'https://xxnoelw.github.io/oranow/' };
-  function eduwEnv(reply) {
+  function eduwEnv(reply, alive = []) {
     const calls = [], seen = [];
-    const ACCOUNTS = { exchange: async (b) => { calls.push(b); return reply; }, seen: async (id, site) => { seen.push([id, site]); } };
-    return { env: { DB: createDb(), ACCOUNTS }, calls, seen };
+    const ACCOUNTS = { exchange: async (b) => { calls.push(b); return reply; }, seen: async (id, site) => { seen.push([id, site]); }, exists: async (id) => alive.includes(id) };
+    const DB = createDb();
+    return { env: { DB, ACCOUNTS }, calls, seen, DB };
   }
   const acct = (id, email, verified = true) => ({ account: { id, email, email_verified: verified, name: 'Diák Dóra' } });
 
@@ -163,5 +169,27 @@ describe('EDUW Account login', () => {
     const f = eduwEnv(acct('E4', 'f@example.com'));
     assert.equal((await call(f.env, 'POST', '/api/eduw-login', { ...good, redirect_uri: 'https://evil.example/oranow/' })).status, 400);
     assert.equal(f.calls.length, 0);
+  });
+
+  it('deleting the EDUW Account removes everything, and the same email can start again', async () => {
+    const { env } = eduwEnv(acct('D1', 'del@example.com'));
+    const first = await json(await call(env, 'POST', '/api/eduw-login', good));
+    assert.equal(first.status, 200);
+    assert.equal(await deleteByEduwId(env, 'D1'), 1);
+    assert.equal((await call(env, 'GET', '/api/me', undefined, first.body.token)).status, 401);
+    env.ACCOUNTS.exchange = async () => acct('D2', 'del@example.com');
+    const again = await json(await call(env, 'POST', '/api/eduw-login', good));
+    assert.equal(again.status, 200);
+    assert.notEqual(again.body.user.id, first.body.user.id);
+  });
+
+  it('an old link to a deleted EDUW Account is cleared; a live one is protected', async () => {
+    const stale = eduwEnv(acct('NEW', 'x@example.com'));
+    const live = eduwEnv(acct('NEW', 'x@example.com'), ['OTHER']);
+    for (const e of [stale, live]) {
+      await e.env.DB.prepare("INSERT INTO users (id, email, name, password_hash, password_salt, created_at, eduw_id) VALUES ('old', 'x@example.com', 'X', '', '', '', ?)").bind(e === stale ? 'GONE' : 'OTHER').run();
+    }
+    assert.equal((await call(stale.env, 'POST', '/api/eduw-login', good)).status, 200);
+    assert.equal((await call(live.env, 'POST', '/api/eduw-login', good)).status, 409);
   });
 });
