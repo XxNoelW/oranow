@@ -116,6 +116,7 @@ function draw() {
   document.getElementById('main').innerHTML = renderPage({
     t, route: here.name === 'share' ? { name: 'today' } : here, tt, state, ui, readOnly: readOnly(), env, shares: ui.shares, shared
   });
+  lockPlusFields(document.getElementById('main'));
   const side = document.getElementById('side-next');
   if (side) side.innerHTML = sideNext(t, state);
   document.querySelectorAll('[data-route]').forEach((link) => {
@@ -184,11 +185,34 @@ function field(form, name) {
   return form ? form.querySelector('[data-field="' + name + '"]') : null;
 }
 
+// ---- Timetable Plus (bought on the EDUW Account page; EDUW Plus, Max and Ultra include it) ----
+const PLUS_URL = 'https://eduw.knoel99-morcik.workers.dev/account/upgrade?site=oranow';
+const hasPlus = () => !!(ui.user && ui.user.plus);
+
+function openPlusModal() {
+  const note = ui.user ? '' : `<p class="muted">${t('plus.signin')}</p>`;
+  const cta = ui.user
+    ? `<a class="btn btn-primary" href="${PLUS_URL}">${t('plus.cta')}</a>`
+    : `<button class="btn btn-primary" type="button" data-act="eduw">${t('sync.eduw')}</button>`;
+  openModal(t('plus.title'), `<p>${t('plus.body')}</p>${note}`, `<button class="btn btn-secondary" type="button" data-act="close">${t('btn.cancel')}</button>${cta}`);
+}
+
+// Teacher fields are a Plus feature: shown, but locked, on the free plan.
+function lockPlusFields(root) {
+  if (hasPlus() || !root) return;
+  root.querySelectorAll('input[id$="teacher"], input[data-field="teacher"]').forEach((input) => {
+    input.disabled = true;
+    input.value = '';
+    input.placeholder = '★ ' + t('plus.locked');
+  });
+}
+
 function openModal(title, body, foot) {
   const modal = document.getElementById('modal');
   modal.innerHTML = `<form method="dialog"><div class="modal-head"><h2 id="modal-title">${title}</h2><button class="btn btn-ghost icon-btn sm" type="button" data-act="close" aria-label="${t('a.close')}"><svg class="icon" aria-hidden="true"><use href="icons.svg#i-x"/></svg></button></div><div class="modal-body">${body}</div><div class="modal-foot">${foot || ''}</div></form>`;
+  lockPlusFields(modal);
   if (typeof modal.showModal === 'function') modal.showModal();
-  const first = modal.querySelector('input, select, textarea, button');
+  const first = modal.querySelector('input:not([disabled]), select, textarea, button');
   if (first) first.focus();
 }
 
@@ -345,6 +369,10 @@ function onClick(event) {
     }
     return;
   }
+  if ((act === 'sp-add' || act === 'sp-edit' || act === 'override' || (act === 'set-cycle' && button.getAttribute('data-value') === 'ab') || (act === 'cal-pick' && button.getAttribute('data-cal') === 'special')) && !hasPlus() && !readOnly()) {
+    openPlusModal();
+    return;
+  }
   if (act === 'sp-add') { openSpecialModal(null, stateNow().dateKey); return; }
   if (act === 'sp-edit') { openSpecialModal(button.getAttribute('data-id'), null); return; }
   if (act === 'save-sp') { saveSpecialModal(); return; }
@@ -411,6 +439,7 @@ function onClick(event) {
   if (act === 'import') { document.getElementById('import-file').click(); return; }
   if (act === 'delete-all') { openDeleteModal(); return; }
   if (act === 'confirm-delete') { confirmDelete(); return; }
+  if (act === 'plus') { openPlusModal(); return; }
   if (act === 'eduw') { button.disabled = true; eduwStart().catch(() => { button.disabled = false; flash(t('sync.eduwFailed'), 'err'); draw(); }); return; }
   if (act === 'logout') { logout(); setToken(''); ui.user = null; current().settings.sync = false; save(); draw(); return; }
   if (act === 'sync-now') { runSync(true).then(draw); return; }

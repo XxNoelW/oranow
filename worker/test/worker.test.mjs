@@ -134,7 +134,7 @@ describe('EDUW Account login', () => {
   const good = { code: 'c'.repeat(43), code_verifier: 'v'.repeat(43), redirect_uri: 'https://xxnoelw.github.io/oranow/' };
   function eduwEnv(reply, alive = []) {
     const calls = [], seen = [];
-    const ACCOUNTS = { exchange: async (b) => { calls.push(b); return reply; }, seen: async (id, site) => { seen.push([id, site]); }, exists: async (id) => alive.includes(id) };
+    const ACCOUNTS = { exchange: async (b) => { calls.push(b); return reply; }, seen: async (id, site) => { seen.push([id, site]); }, exists: async (id) => alive.includes(id), plan: async (id) => ({ unlocks: id.startsWith('PLUS') ? ['oranow'] : [] }) };
     const DB = createDb();
     return { env: { DB, ACCOUNTS }, calls, seen, DB };
   }
@@ -152,6 +152,16 @@ describe('EDUW Account login', () => {
     const me = await json(await call(env, 'GET', '/api/me', undefined, first.body.token));
     assert.equal(me.status, 200);
     assert.deepEqual(seen, [['E1', 'oranow']]);
+  });
+
+  it('tells the app whether the person has Timetable Plus', async () => {
+    for (const [id, plus] of [['FREE', false], ['PLUS1', true]]) {
+      const { env } = eduwEnv(acct(id, id.toLowerCase() + '@example.com'));
+      const login = await json(await call(env, 'POST', '/api/eduw-login', good));
+      assert.equal(login.body.user.plus, plus);
+      const me = await json(await call(env, 'GET', '/api/me', undefined, login.body.token));
+      assert.equal(me.body.user.plus, plus);
+    }
   });
 
   it('turns off password sign-up and log-in in production', async () => {

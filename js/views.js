@@ -443,7 +443,10 @@ export function renderPage(ctx) {
 
 export function accountBox(t, user) {
   if (user) {
-    return `<p><b>${esc(user.email)}</b></p><button class="btn btn-ghost" type="button" data-act="logout">${esc(t('sync.logout'))}</button>`;
+    const plan = user.plus
+      ? `<p class="muted">★ ${esc(t('plus.on'))}</p>`
+      : `<button class="btn btn-secondary" type="button" data-act="plus">★ ${esc(t('plus.cta'))}</button>`;
+    return `<p><b>${esc(user.email)}</b></p>${plan}<button class="btn btn-ghost" type="button" data-act="logout">${esc(t('sync.logout'))}</button>`;
   }
   return `<div class="stack"><button class="btn btn-primary" type="button" data-act="eduw">${esc(t('sync.eduw'))}</button><p class="muted">${esc(t('sync.eduwHint'))}</p></div>`;
 }

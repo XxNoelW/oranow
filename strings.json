@@ -1463,6 +1463,30 @@
   "en": "This month",
   "hu": "Ez a hónap"
  },
+ "plus.body": {
+  "en": "Special days, teachers, substitute teachers and lesson changes, and A/B weeks come with Timetable Plus ($15 / month). EDUW Plus, Max and Ultra include it too.",
+  "hu": "A különleges napok, a tanárok, a helyettesítések és órai változások, valamint az A/B hetek a Timetable Plus része (havi 15 dollár). Az EDUW Plus, Max és Ultra tagság is tartalmazza."
+ },
+ "plus.cta": {
+  "en": "Get Timetable Plus",
+  "hu": "Timetable Plus feloldása"
+ },
+ "plus.locked": {
+  "en": "Timetable Plus",
+  "hu": "Órarend Plus"
+ },
+ "plus.on": {
+  "en": "Timetable Plus is on",
+  "hu": "A Timetable Plus be van kapcsolva"
+ },
+ "plus.signin": {
+  "en": "Sign in with your EDUW Account first, then pay with the same email.",
+  "hu": "Előbb lépj be EDUW-fiókkal, és ugyanazzal az e-maillel fizess."
+ },
+ "plus.title": {
+  "en": "Timetable Plus",
+  "hu": "Órarend Plus"
+ },
  "room.bio": {
   "en": "Biology lab",
   "hu": "Bio-szertár"
