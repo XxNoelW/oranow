@@ -1,4 +1,4 @@
-import { activeTimetable, addBell, addTimetable, applyTemplate, createDefault, lessonOwner, moveBell, removeBell, removeDue, removeLesson, removeOverride, removeSpecial, removeSubject, removeTimetable, setZeroPeriod, SPECIAL_KINDS, touch, upsertDue, upsertLesson, upsertOverride, upsertSpecial, upsertSubject, validateImport } from './model.js';
+import { activeTimetable, addBell, addTimetable, applyTemplate, createDefault, lessonOwner, moveBell, removeBell, removeDue, removeLesson, removeOverride, removeSpecial, removeSubject, removeAbsence, toggleMadeUp, upsertAbsence, removeTimetable, setZeroPeriod, SPECIAL_KINDS, touch, upsertDue, upsertLesson, upsertOverride, upsertSpecial, upsertSubject, validateImport } from './model.js';
 import { anchorForLetter, canonicalTime, computeDay, parseTime } from './time.js';
 import { buildIcs } from './ics.js';
 import { applyStatic, getLang, setLang, t } from './i18n.js';
@@ -50,7 +50,7 @@ function route() {
   const parts = (location.hash || '#/today').replace(/^#\/?/, '').split('/').filter(Boolean);
   if (parts[0] === 'share' && parts[1]) return { name: 'share', code: decodeURIComponent(parts.slice(1).join('/')) };
   if (parts[0] === 'edit') return { name: 'edit', step: parts[1] === 'slots' ? 'slots' : 'bells' };
-  if (parts[0] === 'planner') return { name: 'planner', tab: parts[1] === 'tests' ? 'tests' : 'homework' };
+  if (parts[0] === 'planner') return { name: 'planner', tab: parts[1] === 'tests' ? 'tests' : parts[1] === 'absences' ? 'absences' : 'homework' };
   if (parts[0] === 'week' || parts[0] === 'settings') return { name: parts[0] };
   return { name: 'today' };
 }
@@ -116,6 +116,10 @@ function draw() {
   document.getElementById('main').innerHTML = renderPage({
     t, route: here.name === 'share' ? { name: 'today' } : here, tt, state, ui, readOnly: readOnly(), env, shares: ui.shares, shared
   });
+  lockPlusFields(document.getElementById('main'));
+  const tabNav = document.querySelector('.pl-tabs');
+  const tabOn = tabNav && tabNav.querySelector('[aria-current="true"]');
+  if (tabOn) tabNav.scrollLeft = Math.max(0, tabOn.offsetLeft + tabOn.offsetWidth - tabNav.clientWidth + 6);
   const side = document.getElementById('side-next');
   if (side) side.innerHTML = sideNext(t, state);
   document.querySelectorAll('[data-route]').forEach((link) => {
@@ -184,11 +188,62 @@ function field(form, name) {
   return form ? form.querySelector('[data-field="' + name + '"]') : null;
 }
 
+// ---- Timetable Plus (bought on the EDUW Account page; EDUW Plus, Max and Ultra include it) ----
+const PLUS_URL = 'https://eduw.knoel99-morcik.workers.dev/account/upgrade?site=oranow';
+const hasPlus = () => !!(ui.user && ui.user.plus);
+
+// Members-only features (any EDUW membership: Plus, Max or Ultra).
+const MEMBER_URL = 'https://eduw.knoel99-morcik.workers.dev/account/upgrade';
+function openMemberModal() {
+  const note = ui.user ? '' : `<p class="muted">${t('plus.signin')}</p>`;
+  const cta = ui.user
+    ? `<a class="btn btn-primary" href="${MEMBER_URL}">${t('member.cta')}</a>`
+    : `<button class="btn btn-primary" type="button" data-act="eduw">${t('sync.eduw')}</button>`;
+  openModal(t('member.title'), `<p>${t('member.body')}</p>${note}`, `<button class="btn btn-secondary" type="button" data-act="close">${t('btn.cancel')}</button>${cta}`);
+}
+
+function openAbsenceModal(id) {
+  const item = id ? (ttNow().absences || []).find((a) => a.id === id) : null;
+  ui.abEdit = item ? item.id : null;
+  const today = stateNow().dateKey;
+  openModal(item ? t('ab.edit') : t('ab.add'), `<div class="form-grid cols-2"><div class="field"><label for="ab-from">${t('pl.sp.from')}</label><input class="input" id="ab-from" type="date" value="${escapeAttr(item ? item.from : today)}"></div><div class="field"><label for="ab-to">${t('pl.sp.to')}</label><input class="input" id="ab-to" type="date" value="${escapeAttr(item ? item.to : today)}"></div></div><div class="field"><label for="ab-note">${t('f.note')}</label><textarea class="textarea" id="ab-note" maxlength="200" placeholder="${escapeAttr(t('ab.noteph'))}">${escapeAttr(item ? item.note : '')}</textarea></div>`, `<button class="btn btn-secondary" type="button" data-act="close">${t('btn.cancel')}</button><button class="btn btn-primary" type="button" data-act="ab-save">${t('btn.save')}</button>`);
+}
+
+function saveAbsenceModal() {
+  const modal = document.getElementById('modal');
+  const from = modal.querySelector('#ab-from').value;
+  const result = upsertAbsence(ttNow(), { id: ui.abEdit || undefined, from, to: modal.querySelector('#ab-to').value || from, note: modal.querySelector('#ab-note').value });
+  if (!result.ok) { flash(t(result.code === 'range' ? 'pl.sp.badrange' : 'due.need'), 'err'); draw(); return; }
+  ui.abEdit = null;
+  persist();
+  closeModal();
+  draw();
+}
+
+function openPlusModal() {
+  const note = ui.user ? '' : `<p class="muted">${t('plus.signin')}</p>`;
+  const cta = ui.user
+    ? `<a class="btn btn-primary" href="${PLUS_URL}">${t('plus.cta')}</a>`
+    : `<button class="btn btn-primary" type="button" data-act="eduw">${t('sync.eduw')}</button>`;
+  openModal(t('plus.title'), `<p>${t('plus.body')}</p>${note}`, `<button class="btn btn-secondary" type="button" data-act="close">${t('btn.cancel')}</button>${cta}`);
+}
+
+// Teacher fields are a Plus feature: shown, but locked, on the free plan.
+function lockPlusFields(root) {
+  if (hasPlus() || !root) return;
+  root.querySelectorAll('input[id$="teacher"], input[data-field="teacher"]').forEach((input) => {
+    input.disabled = true;
+    input.value = '';
+    input.placeholder = '★ ' + t('plus.locked');
+  });
+}
+
 function openModal(title, body, foot) {
   const modal = document.getElementById('modal');
   modal.innerHTML = `<form method="dialog"><div class="modal-head"><h2 id="modal-title">${title}</h2><button class="btn btn-ghost icon-btn sm" type="button" data-act="close" aria-label="${t('a.close')}"><svg class="icon" aria-hidden="true"><use href="icons.svg#i-x"/></svg></button></div><div class="modal-body">${body}</div><div class="modal-foot">${foot || ''}</div></form>`;
+  lockPlusFields(modal);
   if (typeof modal.showModal === 'function') modal.showModal();
-  const first = modal.querySelector('input, select, textarea, button');
+  const first = modal.querySelector('input:not([disabled]), select, textarea, button');
   if (first) first.focus();
 }
 
@@ -345,6 +400,10 @@ function onClick(event) {
     }
     return;
   }
+  if ((act === 'sp-add' || act === 'sp-edit' || act === 'override' || (act === 'set-cycle' && button.getAttribute('data-value') === 'ab') || (act === 'cal-pick' && button.getAttribute('data-cal') === 'special')) && !hasPlus() && !readOnly()) {
+    openPlusModal();
+    return;
+  }
   if (act === 'sp-add') { openSpecialModal(null, stateNow().dateKey); return; }
   if (act === 'sp-edit') { openSpecialModal(button.getAttribute('data-id'), null); return; }
   if (act === 'save-sp') { saveSpecialModal(); return; }
@@ -411,6 +470,17 @@ function onClick(event) {
   if (act === 'import') { document.getElementById('import-file').click(); return; }
   if (act === 'delete-all') { openDeleteModal(); return; }
   if (act === 'confirm-delete') { confirmDelete(); return; }
+  if (act === 'plus') { openPlusModal(); return; }
+  if (act === 'member') { openMemberModal(); return; }
+  if (act === 'ab-made') return; // handled on change
+  if ((act === 'ab-add' || act === 'ab-edit' || act === 'ab-save') && !(ui.user && ui.user.member)) { openMemberModal(); return; }
+  if (act === 'ab-add') { openAbsenceModal(null); return; }
+  if (act === 'ab-edit') { openAbsenceModal(button.getAttribute('data-id')); return; }
+  if (act === 'ab-save') { saveAbsenceModal(); return; }
+  if (act === 'ab-del') {
+    if (window.confirm(t('pl.delask'))) { removeAbsence(tt, button.getAttribute('data-id')); persist(); draw(); }
+    return;
+  }
   if (act === 'eduw') { button.disabled = true; eduwStart().catch(() => { button.disabled = false; flash(t('sync.eduwFailed'), 'err'); draw(); }); return; }
   if (act === 'logout') { logout(); setToken(''); ui.user = null; current().settings.sync = false; save(); draw(); return; }
   if (act === 'sync-now') { runSync(true).then(draw); return; }
@@ -430,6 +500,12 @@ function onChange(event) {
   const env = envNow();
   if (event.target.matches('[data-act="zero"]')) {
     if (!setZeroPeriod(tt, event.target.checked)) flash(t('ed.zero.room'), 'err');
+    persist();
+    draw();
+    return;
+  }
+  if (event.target.matches('[data-act="ab-made"]')) {
+    toggleMadeUp(tt, event.target.getAttribute('data-id'), event.target.getAttribute('data-key'));
     persist();
     draw();
     return;
@@ -690,7 +766,7 @@ async function refreshAccount() {
     ui.user = null;
     ui.shares = [];
   }
-  if (route().name === 'settings') draw();
+  if (route().name === 'settings' || route().name === 'planner') draw();
 }
 
 function download(name, text, type) {
@@ -785,5 +861,6 @@ finishEduw();
 watchSystem(() => envNow().settings.theme, () => applyTheme(envNow().settings.theme));
 registerWorker();
 followHash();
+if (getToken()) refreshAccount(); // knows Plus / membership right after a reload
 setInterval(tick, 1000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) tick(); });

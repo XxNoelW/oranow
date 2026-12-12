@@ -16,7 +16,8 @@ button.cell{appearance:none;font:inherit;color:inherit;text-align:left;width:100
 
 /* ---------- Planner ---------- */
 .pl-tabs{display:flex;width:100%;max-width:520px}
-.pl-tabs a{flex:1;justify-content:center;min-height:42px}
+.pl-tabs a{flex:1 1 auto;justify-content:center;min-height:42px}
+@media (max-width:520px){.pl-tabs a{padding:0 9px}.pl-tabs a>.icon{display:none}}
 .pl-count{min-width:20px;height:20px;padding:0 6px;border-radius:var(--ora-r-pill);background:var(--ora-accent);color:#fff;font-size:11px;display:inline-grid;place-items:center}
 .pl-lead{font-size:var(--ora-text-sm);margin-top:4px;max-width:52ch}
 .card-head .pl-lead + *{flex:none}

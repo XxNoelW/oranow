@@ -1,4 +1,5 @@
 import { hashPassword, randomCode, randomToken, sha256Hex, verifyPassword } from './crypto.js';
+import { forgetUser } from './account-delete.js';
 
 const ALLOWED_ORIGIN = 'https://xxnoelw.github.io';
 const MAX_BODY = 600000;
@@ -150,10 +151,17 @@ async function eduwLogin(request, env) {
     const existing = await env.DB.prepare('SELECT id, email, name, eduw_id FROM users WHERE email = ?').bind(email).first();
     if (existing) {
       // Same verified email already has an OraNow account: link it, keep its timetable.
-      if (existing.eduw_id && existing.eduw_id !== account.id) return json({ error: 'eduw' }, 409, request);
-      await env.DB.prepare('UPDATE users SET eduw_id = ? WHERE id = ? AND eduw_id IS NULL').bind(account.id, existing.id).run();
-      user = { id: existing.id, email: existing.email, name: existing.name };
-    } else {
+      // Linked to another EDUW Account: never hand it over while that account exists.
+      // If it was deleted, its leftovers are cleared and this person starts fresh.
+      if (existing.eduw_id && existing.eduw_id !== account.id) {
+        if (await env.ACCOUNTS.exists(existing.eduw_id)) return json({ error: 'eduw' }, 409, request);
+        await forgetUser(env, existing.id);
+      } else {
+        await env.DB.prepare('UPDATE users SET eduw_id = ? WHERE id = ? AND eduw_id IS NULL').bind(account.id, existing.id).run();
+        user = { id: existing.id, email: existing.email, name: existing.name };
+      }
+    }
+    if (!user) {
       const id = crypto.randomUUID();
       const name = String(account.name || '').trim().slice(0, 80) || email;
       try {
@@ -168,7 +176,7 @@ async function eduwLogin(request, env) {
   }
   const token = await createSession(env, user.id);
   log('eduw-login', { user: user.id });
-  return json({ token, user }, 200, request);
+  return json({ token, user: { ...user, ...(await planFlags(env, account.id)) } }, 200, request);
 }
 
 async function signup(request, env) {
@@ -222,7 +230,23 @@ async function me(request, env, ctx) {
     const p = env.ACCOUNTS.seen(link.eduw_id, 'oranow').catch(() => {});
     if (ctx && ctx.waitUntil) ctx.waitUntil(p); else await p;
   }
-  return json({ user }, 200, request);
+  return json({ user: { ...user, ...(await planFlags(env, link && link.eduw_id)) } }, 200, request);
+}
+
+// Timetable Plus: bought on its own, or included in EDUW Plus, Max or Ultra.
+// plus = Timetable Plus unlocked (site plan or a membership that covers OraNow).
+// member = any EDUW membership (Plus, Max or Ultra): members-only features.
+async function planFlags(env, eduwId) {
+  if (!eduwId || !env.ACCOUNTS || !env.ACCOUNTS.plan) return { plus: false, member: false };
+  try {
+    const plan = await env.ACCOUNTS.plan(eduwId);
+    return {
+      plus: !!(plan && Array.isArray(plan.unlocks) && plan.unlocks.includes('oranow')),
+      member: !!(plan && plan.member),
+    };
+  } catch (e) {
+    return { plus: false, member: false };
+  }
 }
 
 async function sync(request, env) {
