@@ -1,6 +1,6 @@
 /* Planner: homework (hand-in dates), the test calendar, and special days (trips, events). */
 import { COLORS, specialOn } from './model.js';
-import { addDays, dateKeyToUtcNoon, dayDiff } from './time.js';
+import { addDays, dateKeyToUtcNoon, dayDiff, dayPlan, holidayOn, zonedParts } from './time.js';
 import { esc } from './views.js';
 
 const SHORT = { 1: 'day.mon.short', 2: 'day.tue.short', 3: 'day.wed.short', 4: 'day.thu.short', 5: 'day.fri.short', 6: 'day.sat.short', 7: 'day.sun.short' };
@@ -173,13 +173,47 @@ function testsTab(t, tt, todayKey, ui, readOnly) {
     </section>`;
 }
 
+/** Lessons missed during an absence: one row per school day, with its lessons. */
+export function missedLessons(tt, absence) {
+  const days = [];
+  let key = absence.from;
+  for (let i = 0; i < 31 && key <= absence.to; i++, key = addDays(key, 1, 'UTC')) {
+    if (holidayOn(tt, key)) continue;
+    const weekday = zonedParts(dateKeyToUtcNoon(key), 'UTC').weekday;
+    const plan = dayPlan(tt, weekday, key);
+    const lessons = (plan.blocks || []).filter((b) => b.override !== 'cancelled').map((b) => ({ key: key + '|' + b.period, name: b.name, period: b.period }));
+    if (lessons.length) days.push({ date: key, lessons });
+  }
+  return days;
+}
+
+function absencesTab(t, tt, todayKey, ui, readOnly) {
+  if (!ui.user || !ui.user.member) {
+    return `<section class="card card-pad pl-empty">${ico('i-calendar')}<b>${esc(t('ab.locked'))}</b><p class="muted">${esc(t('ab.lockedd'))}</p><button class="btn btn-primary" type="button" data-act="member">${esc(t('member.cta'))}</button></section>`;
+  }
+  const list = (tt.absences || []).slice().sort((a, b) => b.from.localeCompare(a.from));
+  const add = readOnly ? '' : `<button class="btn btn-primary" type="button" data-act="ab-add">${ico('i-plus', 'icon icon-sm')}<span>${esc(t('ab.add'))}</span></button>`;
+  if (!list.length) return `<div class="pl-empty">${ico('i-calendar')}<b>${esc(t('ab.empty'))}</b><p class="muted">${esc(t('ab.emptyd'))}</p>${add}</div>`;
+  const cards = list.map((a) => {
+    const days = missedLessons(tt, a);
+    const total = days.reduce((n, d) => n + d.lessons.length, 0);
+    const made = days.reduce((n, d) => n + d.lessons.filter((l) => a.madeUp.includes(l.key)).length, 0);
+    const range = a.from === a.to ? shortDate(a.from) : shortDate(a.from) + ' – ' + shortDate(a.to);
+    const rows = days.map((d) => `<div class="ab-day"><b>${esc(shortDate(d.date))}</b>${d.lessons.map((l) => `<label class="row" style="gap:8px;flex-wrap:nowrap"><input type="checkbox" data-act="ab-made" data-id="${esc(a.id)}" data-key="${esc(l.key)}" ${a.madeUp.includes(l.key) ? 'checked' : ''} ${readOnly ? 'disabled' : ''}><span${a.madeUp.includes(l.key) ? ' class="muted" style="text-decoration:line-through"' : ''}>${esc(t('period.n', l.period))} · ${esc(l.name)}</span></label>`).join('')}</div>`).join('');
+    const status = total ? `<span class="badge ${made === total ? 'badge-done' : 'badge-live'}">${made} / ${total}</span>` : '';
+    return `<section class="card card-pad"><div class="card-head"><h3 class="card-title">${esc(range)} ${status}</h3>${readOnly ? '' : `<div class="row" style="gap:6px"><button class="btn btn-ghost btn-sm" type="button" data-act="ab-edit" data-id="${esc(a.id)}" aria-label="${esc(t('ab.edit'))}">${esc(t('ab.editbtn'))}</button><button class="btn btn-ghost icon-btn sm" type="button" data-act="ab-del" data-id="${esc(a.id)}" aria-label="${esc(t('ab.del'))}">${ico('i-trash', 'icon icon-sm')}</button></div>`}</div>${a.note ? `<p>${esc(a.note)}</p>` : ''}${total ? `<p class="muted">${esc(t('ab.missed'))}</p>${rows}` : `<p class="muted">${esc(t('ab.none'))}</p>`}</section>`;
+  }).join('');
+  return `<div class="row between"><p class="muted">${esc(t('ab.sub'))}</p>${add}</div>${cards}`;
+}
+
 export function plannerPage(t, tt, state, ui, readOnly, tab) {
   const todayKey = state.dateKey;
   const hwOpen = (tt.dueItems || []).filter((d) => d.kind !== 'test' && !d.done).length;
   const testsSoon = (tt.dueItems || []).filter((d) => d.kind === 'test' && d.due >= todayKey && dayDiff(todayKey, d.due) <= 14).length;
-  const tabs = `<nav class="seg pl-tabs" aria-label="${esc(t('pl.h1'))}"><a href="#/planner/homework" ${tab === 'homework' ? 'aria-current="true"' : ''}>${ico('i-book', 'icon icon-sm')}<span>${esc(t('pl.tab.hw'))}</span>${hwOpen ? `<span class="pl-count">${hwOpen}</span>` : ''}</a><a href="#/planner/tests" ${tab === 'tests' ? 'aria-current="true"' : ''}>${ico('i-calendar', 'icon icon-sm')}<span>${esc(t('pl.tab.tests'))}</span>${testsSoon ? `<span class="pl-count">${testsSoon}</span>` : ''}</a></nav>`;
+  const abOpen = ui.user && ui.user.member ? (tt.absences || []).filter((a) => missedLessons(tt, a).some((d) => d.lessons.some((l) => !a.madeUp.includes(l.key)))).length : 0;
+  const tabs = `<nav class="seg pl-tabs" aria-label="${esc(t('pl.h1'))}"><a href="#/planner/homework" ${tab === 'homework' ? 'aria-current="true"' : ''}>${ico('i-book', 'icon icon-sm')}<span>${esc(t('pl.tab.hw'))}</span>${hwOpen ? `<span class="pl-count">${hwOpen}</span>` : ''}</a><a href="#/planner/tests" ${tab === 'tests' ? 'aria-current="true"' : ''}>${ico('i-calendar', 'icon icon-sm')}<span>${esc(t('pl.tab.tests'))}</span>${testsSoon ? `<span class="pl-count">${testsSoon}</span>` : ''}</a><a href="#/planner/absences" ${tab === 'absences' ? 'aria-current="true"' : ''}>${ico('i-alert', 'icon icon-sm')}<span>${esc(t('pl.tab.ab'))}</span>${abOpen ? `<span class="pl-count">${abOpen}</span>` : ''}</a></nav>`;
   const head = `<div class="page-head"><div><div class="eyebrow">${esc(t('pl.eyebrow'))}</div><h1>${esc(t('pl.h1'))}</h1><p class="sub">${esc(t('pl.sub'))}</p></div></div>`;
-  return `${head}${tabs}<div class="stack" style="margin-top:var(--ora-s-5)">${tab === 'tests' ? testsTab(t, tt, todayKey, ui, readOnly) : homeworkTab(t, tt, todayKey, ui, readOnly)}</div>`;
+  return `${head}${tabs}<div class="stack" style="margin-top:var(--ora-s-5)">${tab === 'tests' ? testsTab(t, tt, todayKey, ui, readOnly) : tab === 'absences' ? absencesTab(t, tt, todayKey, ui, readOnly) : homeworkTab(t, tt, todayKey, ui, readOnly)}</div>`;
 }
 
 /** A short notice on the Today page when today or tomorrow is a special day. */

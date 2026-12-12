@@ -176,7 +176,7 @@ async function eduwLogin(request, env) {
   }
   const token = await createSession(env, user.id);
   log('eduw-login', { user: user.id });
-  return json({ token, user: { ...user, plus: await hasPlus(env, account.id) } }, 200, request);
+  return json({ token, user: { ...user, ...(await planFlags(env, account.id)) } }, 200, request);
 }
 
 async function signup(request, env) {
@@ -230,18 +230,22 @@ async function me(request, env, ctx) {
     const p = env.ACCOUNTS.seen(link.eduw_id, 'oranow').catch(() => {});
     if (ctx && ctx.waitUntil) ctx.waitUntil(p); else await p;
   }
-  const plus = await hasPlus(env, link && link.eduw_id);
-  return json({ user: { ...user, plus } }, 200, request);
+  return json({ user: { ...user, ...(await planFlags(env, link && link.eduw_id)) } }, 200, request);
 }
 
 // Timetable Plus: bought on its own, or included in EDUW Plus, Max or Ultra.
-async function hasPlus(env, eduwId) {
-  if (!eduwId || !env.ACCOUNTS || !env.ACCOUNTS.plan) return false;
+// plus = Timetable Plus unlocked (site plan or a membership that covers OraNow).
+// member = any EDUW membership (Plus, Max or Ultra): members-only features.
+async function planFlags(env, eduwId) {
+  if (!eduwId || !env.ACCOUNTS || !env.ACCOUNTS.plan) return { plus: false, member: false };
   try {
     const plan = await env.ACCOUNTS.plan(eduwId);
-    return !!(plan && Array.isArray(plan.unlocks) && plan.unlocks.includes('oranow'));
+    return {
+      plus: !!(plan && Array.isArray(plan.unlocks) && plan.unlocks.includes('oranow')),
+      member: !!(plan && plan.member),
+    };
   } catch (e) {
-    return false;
+    return { plus: false, member: false };
   }
 }
 

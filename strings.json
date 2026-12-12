@@ -147,6 +147,54 @@
   "en": "Preview of the week grid",
   "hu": "A heti rács előnézete"
  },
+ "ab.add": {
+  "en": "Add absence",
+  "hu": "Hiányzás hozzáadása"
+ },
+ "ab.del": {
+  "en": "Delete absence",
+  "hu": "Hiányzás törlése"
+ },
+ "ab.edit": {
+  "en": "Edit absence",
+  "hu": "Hiányzás szerkesztése"
+ },
+ "ab.editbtn": {
+  "en": "Edit",
+  "hu": "Szerkesztés"
+ },
+ "ab.empty": {
+  "en": "No absences yet",
+  "hu": "Még nincs hiányzás"
+ },
+ "ab.emptyd": {
+  "en": "When you miss school, add the days here and tick off each lesson once you've caught up.",
+  "hu": "Ha hiányzol, add hozzá a napokat, és pipáld ki az órákat, amint bepótoltad őket."
+ },
+ "ab.locked": {
+  "en": "Absence tracker is for EDUW members",
+  "hu": "A hiányzásnapló EDUW tagoknak szól"
+ },
+ "ab.lockedd": {
+  "en": "Write down when you were absent and OraNow lists every lesson you missed, so you don't forget what to make up. Included in Plus, Max and Ultra.",
+  "hu": "Írd be, mikor hiányoztál, és az OraNow kilistázza az összes órát, amiről lemaradtál, hogy ne felejtsd el, mit kell bepótolni. Benne van a Plus, Max és Ultra tagságban."
+ },
+ "ab.missed": {
+  "en": "Lessons you missed:",
+  "hu": "Órák, amikről lemaradtál:"
+ },
+ "ab.none": {
+  "en": "No lessons on these days.",
+  "hu": "Ezeken a napokon nem volt óra."
+ },
+ "ab.noteph": {
+  "en": "e.g. sick, trip",
+  "hu": "pl. beteg voltam, kirándulás"
+ },
+ "ab.sub": {
+  "en": "Tick each lesson once you've caught up on it.",
+  "hu": "Pipáld ki az órát, ha már bepótoltad."
+ },
  "add.subject": {
   "en": "Add a subject",
   "hu": "Tantárgy hozzáadása"
@@ -1083,6 +1131,18 @@
   "en": "The current lesson gets a ring, finished ones fade. Short names on phones, full names and rooms on larger screens.",
   "hu": "Az aktuális óra keretet kap, a lezajlottak halványabbak. Telefonon rövid nevek, gépen teljes nevek és termek."
  },
+ "member.body": {
+  "en": "The absence tracker comes with any EDUW membership (Plus, Max or Ultra).",
+  "hu": "A hiányzásnapló bármelyik EDUW tagsággal jár (Plus, Max vagy Ultra)."
+ },
+ "member.cta": {
+  "en": "See memberships",
+  "hu": "Tagságok megtekintése"
+ },
+ "member.title": {
+  "en": "Members-only feature",
+  "hu": "Csak tagoknak"
+ },
  "nav.edit": {
   "en": "Edit",
   "hu": "Szerkesztés"
@@ -1398,6 +1458,10 @@
  "pl.sub": {
   "en": "Keep track of what to hand in, when your tests are, and special school days.",
   "hu": "Mit kell beadni, mikor lesz dolgozat, és a különleges iskolai napok."
+ },
+ "pl.tab.ab": {
+  "en": "Absences",
+  "hu": "Hiányzások"
  },
  "pl.tab.hw": {
   "en": "Homework",

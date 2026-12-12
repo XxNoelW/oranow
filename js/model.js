@@ -28,6 +28,7 @@ const LIMITS = {
   overrides: 200,
   due: 200,
   special: 100,
+  absences: 60,
   bytes: 500000
 };
 
@@ -80,7 +81,8 @@ export function blankTimetable(id, name) {
     holidays: [],
     overrides: [],
     dueItems: [],
-    specialDays: []
+    specialDays: [],
+    absences: []
   };
 }
 
@@ -364,6 +366,34 @@ export function removeSpecial(doc, id) {
   doc.specialDays = (doc.specialDays || []).filter((d) => d.id !== id);
 }
 
+// ---- Absences (EDUW members): days you missed, and which missed lessons you made up ----
+export function upsertAbsence(doc, input) {
+  if (!isDateKey(input.from)) return { ok: false, code: 'date' };
+  const to = isDateKey(input.to) ? input.to : input.from;
+  if (to < input.from) return { ok: false, code: 'range' };
+  if (!Array.isArray(doc.absences)) doc.absences = [];
+  const old = doc.absences.find((a) => a.id === input.id);
+  const row = { id: input.id || uid('a'), from: input.from, to, note: clip(input.note, LIMITS.note), madeUp: old ? old.madeUp.filter((k) => k.slice(0, 10) >= input.from && k.slice(0, 10) <= to) : [] };
+  const idx = doc.absences.findIndex((a) => a.id === row.id);
+  if (idx >= 0) doc.absences[idx] = row;
+  else {
+    if (doc.absences.length >= LIMITS.absences) return { ok: false, code: 'too-many' };
+    doc.absences.push(row);
+  }
+  return { ok: true, item: row };
+}
+
+export function removeAbsence(doc, id) {
+  doc.absences = (doc.absences || []).filter((a) => a.id !== id);
+}
+
+/** key = "YYYY-MM-DD|period" of a missed lesson. */
+export function toggleMadeUp(doc, id, key) {
+  const a = (doc.absences || []).find((x) => x.id === id);
+  if (!a || typeof key !== 'string' || !/^\d{4}-\d{2}-\d{2}\|\d{1,2}$/.test(key)) return;
+  a.madeUp = a.madeUp.includes(key) ? a.madeUp.filter((k) => k !== key) : a.madeUp.concat([key]).slice(-200);
+}
+
 /** Special days that cover a date. */
 export function specialOn(doc, dateKey) {
   return (doc.specialDays || []).filter((d) => d.from <= dateKey && dateKey <= d.to);
@@ -570,6 +600,8 @@ export function validateImport(data) {
   if (!dueItems) return { ok: false, errors };
   const specialDays = parseSpecial(data.specialDays || [], fail);
   if (!specialDays) return { ok: false, errors };
+  const absences = parseAbsences(data.absences || [], fail);
+  if (!absences) return { ok: false, errors };
 
   const timetable = {
     id: clip(data.id, LIMITS.id) || 'main',
@@ -585,7 +617,8 @@ export function validateImport(data) {
     holidays,
     overrides,
     dueItems,
-    specialDays
+    specialDays,
+    absences
   };
   for (const l of timetable.lessons) {
     if (l.span === 2 && nextPeriod(timetable, l.period) == null) l.span = 1;
@@ -636,6 +669,23 @@ function parseOverrides(list, bells, fail) {
       teacher: clip(o.teacher, LIMITS.teacher),
       note: clip(o.note, LIMITS.note)
     });
+  }
+  return out;
+}
+
+function parseAbsences(list, fail) {
+  if (!Array.isArray(list) || list.length > LIMITS.absences) { fail('absences'); return null; }
+  const out = [];
+  const seen = new Set();
+  for (const a of list) {
+    if (!a || typeof a !== 'object' || !isDateKey(a.from)) { fail('absences'); return null; }
+    const to = isDateKey(a.to) ? a.to : a.from;
+    if (to < a.from) { fail('absences'); return null; }
+    const id = clip(a.id, LIMITS.id) || uid('a');
+    if (seen.has(id)) { fail('absences'); return null; }
+    seen.add(id);
+    const madeUp = (Array.isArray(a.madeUp) ? a.madeUp : []).filter((k) => typeof k === 'string' && /^\d{4}-\d{2}-\d{2}\|\d{1,2}$/.test(k)).slice(0, 200);
+    out.push({ id, from: a.from, to, note: clip(a.note, LIMITS.note), madeUp });
   }
   return out;
 }
@@ -701,6 +751,7 @@ function validateEnvelope(data, fail) {
       overrides: raw.overrides,
       dueItems: raw.dueItems,
       specialDays: raw.specialDays,
+      absences: raw.absences,
       settings: data.settings || { lang: 'en', theme: 'auto' }
     });
     if (!one.ok) return one;
